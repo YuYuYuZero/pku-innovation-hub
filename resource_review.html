@@ -11,7 +11,7 @@
 <div class="row small muted" style="margin-bottom:12px"><a href="resources.html?v=20261203-members">资源库</a><span> / 资源审核</span></div>
 <h1 class="h-page">资源审核</h1><p class="muted" style="margin:8px 0 20px">资源审核人（外联部部长和会长团）核对资源信息、处理重复和退回补充；录入人可以查看自己提交的资源，被退回的修改后重新提交。</p>
 <div class="card">
-    <div class="pad row between" style="padding-bottom:10px"><div class="seg pick" id="rv-groups"><a class="on" data-g="todo">待我处理 <span data-need="maintainer">3</span><span data-hide-need="maintainer">0</span></a><a data-g="res" data-need="maintainer">资源 3</a><a data-g="mine">我提交的 1</a></div><div data-gpane="todo res" data-need="maintainer"><div class="row"><span class="btn btn-sm" data-dlg="reject">驳回所选</span><span class="btn btn-sm btn-p" data-done="已通过 2 条，提交人会收到通知"><i class="ic" data-i="LuCheck"></i>通过所选（2）</span></div></div></div>
+    <div class="pad row between" style="padding-bottom:10px"><div class="seg pick" id="rv-groups"><a class="on" data-g="todo">待我处理 <span data-need="maintainer">3</span><span data-hide-need="maintainer">0</span></a><a data-g="res" data-need="maintainer">资源 3</a><a data-g="mine">我提交的 1</a></div><div data-gpane="todo res" data-need="maintainer"><div class="row"><span class="btn btn-sm" data-dlg="reject">退回所选</span><span class="btn btn-sm btn-p" data-done="已通过 2 条，提交人会收到通知"><i class="ic" data-i="LuCheck"></i>通过所选（2）</span></div></div></div>
     <div data-gpane="todo" data-hide-need="maintainer" class="pad muted" style="padding-top:0">没有需要你处理的资源</div>
     <table class="tbl rv" data-gpane="todo res" data-need="maintainer">
       <tr><th style="width:36px"></th><th>内容</th><th style="width:250px">说明</th><th style="width:118px">提交</th><th style="width:96px"></th></tr>
@@ -42,7 +42,7 @@ document.querySelectorAll("#rv-groups a").forEach(a => a.addEventListener("click
     </div>
     <div class="notice n-teal"><i class="ic" data-i="LuCircleCheck"></i><div>必填项完整，未发现重复。可以直接改字段后通过，修改记入操作日志。</div></div>
   </div>
-  <div class="fd"><span class="grow"></span><span class="btn" data-dlg="reject">驳回</span><span class="btn btn-p" data-done="已通过，成员现在可以检索到这条资源">通过</span></div>
+  <div class="fd"><span class="grow"></span><span class="btn" data-dlg="reject">退回</span><span class="btn btn-p" data-done="已通过，成员现在可以检索到这条资源">通过</span></div>
 </div></template>
 <template id="dlg-dup"><div class="dlg dlg-lg">
   <div class="hd"><b style="font-size:16px">疑似重复：示例人物 E</b><span class="grow"></span><span class="icon-btn x" data-close>×</span></div>
@@ -57,17 +57,17 @@ document.querySelectorAll("#rv-groups a").forEach(a => a.addEventListener("click
     <div class="opts" style="margin-top:14px">
       <div class="on"><div><b>合并到已有记录</b><span>用新提交的内容更新 R-0188，对接人改为测试用户 F；保留原录入历史</span></div></div>
       <div><div><b>作为新资源通过</b><span>确认是两个人，只是同名同机构</span></div></div>
-      <div><div><b>驳回</b><span>完全重复，告诉提交人已有记录</span></div></div>
+      <div><div><b>退回</b><span>完全重复，告诉提交人已有记录</span></div></div>
     </div>
   </div>
   <div class="fd"><span class="grow"></span><span class="btn" data-close>取消</span><span class="btn btn-p" data-done="已合并到 R-0188">确认</span></div>
 </div></template>
 <template id="dlg-reject"><div class="dlg">
-  <div class="hd"><b style="font-size:16px">驳回</b><span class="grow"></span><span class="icon-btn x" data-close>×</span></div>
+  <div class="hd"><b style="font-size:16px">退回</b><span class="grow"></span><span class="icon-btn x" data-close>×</span></div>
   <div class="bd">
     <div class="field"><div class="label">原因 <span class="req">*</span></div><div class="opts"><div class="on"><div><b>信息不完整</b><span>请补充后重新提交</span></div></div><div><div><b>与已有记录重复</b></div></div><div><div><b>不适合收录</b></div></div></div></div>
     <div class="field" style="margin-bottom:0"><div class="label">补充说明</div><div class="input ph textarea">如：请补充“可以提供什么帮助”</div></div>
   </div>
-  <div class="fd"><span class="xs muted grow">提交人会收到通知，可以修改后重新提交</span><span class="btn" data-close>取消</span><span class="btn btn-danger" data-done="已驳回，提交人会收到通知">驳回</span></div>
+  <div class="fd"><span class="xs muted grow">提交人会收到通知，可以修改后重新提交</span><span class="btn" data-close>取消</span><span class="btn btn-danger" data-done="已退回，提交人会收到通知">退回</span></div>
 </div></template>
 </body></html>
