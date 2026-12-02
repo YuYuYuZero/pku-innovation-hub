@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>审核与管理 · 创新学社</title>
-<link rel="stylesheet" href="assets/app.css?v=20261202-testuser"><script src="assets/icons.js?v=20261202-testuser"></script><script src="assets/app.js?v=20261202-testuser"></script>
+<link rel="stylesheet" href="assets/app.css?v=20261203-members"><script src="assets/icons.js?v=20261203-members"></script><script src="assets/app.js?v=20261203-members"></script>
 <style>
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .stats .card { padding: 16px 18px; display: flex; gap: 14px; align-items: center; }
@@ -20,15 +20,21 @@
 .grant.on .gb { background: var(--red); border-color: var(--red); }
 .grant b { font-size: 13.5px; color: var(--ink); }
 .grant span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.mem tr[data-id] { cursor: pointer; }
+.mem input[type=checkbox], .imp input[type=checkbox] { width: 16px; height: 16px; margin: 0; accent-color: var(--red); cursor: pointer; vertical-align: middle; }
+.mem input[type=checkbox]:disabled { cursor: not-allowed; opacity: .4; }
+.btn.dg { color: #C2413B; }
+[data-panel=members] .input, #gmask .input { font-family: inherit; }
+.imp th, .imp td { padding: 9px 12px; }
 </style></head>
 <body data-page="admin">
 <div class="app"><aside id="sb"></aside><div class="main"><header id="tb"></header>
 <div class="page"><div class="wrap" style="max-width:1180px">
-<div class="row between" style="margin:6px 0 16px"><div><div class="row"><h1 class="h-page">审核与管理</h1><span class="tag t-line"><i class="ic" data-i="LuLock"></i><span id="admin-roles">会长团权限</span></span></div><p class="muted" style="margin-top:2px" data-need="president">活动页内容管理、成员与权限、想法共建、操作日志。拥有会长团权限（含额外授予）的同学可见；资源信息核对在<a class="lnk" href="resource_review.html?v=20261202-testuser">资源审核</a></p><p class="muted" style="margin-top:2px" data-hide-need="president" id="admin-desc"></p></div>
-<!-- 与 app 一致：会长团看到四个页签；内容管理授权看“内容管理”；部长看“成员与权限”；AI俱乐部部长另看“想法共建” -->
+<div class="row between" style="margin:6px 0 16px"><div><div class="row"><h1 class="h-page">审核与管理</h1><span class="tag t-line"><i class="ic" data-i="LuLock"></i><span id="admin-roles">会长团权限</span></span></div><p class="muted" style="margin-top:2px" data-need="president">活动页内容管理、成员与权限、想法共建、操作日志。拥有会长团权限（含额外授予）的同学可见；资源信息核对在<a class="lnk" href="resource_review.html?v=20261203-members">资源审核</a></p><p class="muted" style="margin-top:2px" data-hide-need="president" id="admin-desc"></p></div>
+<!-- 与 app 一致：会长团看到四个页签；部门管理者看“内容管理”“成员与权限”；AI俱乐部部长另看“想法共建” -->
 <div class="tabs rel" id="tabs" style="border:0"><span class="mk" style="left:-14px;top:-8px">1</span><a class="on" data-t="content" data-need="content">内容管理</a><a data-t="members" data-need="people">成员与权限</a><a data-t="ideas" data-need="ideas">想法共建</a><a data-t="log" data-need="president">操作日志</a></div></div>
 
-<p class="xs muted" data-hide-need="president" style="margin-bottom:14px">演示提示：切换为会长团身份（测试用户 A）可查看全部四个页签；测试用户 C 有内容管理授权；测试用户 B 是 AI俱乐部部长、综合管理部骨干，可在会员和骨干之间调整 AI俱乐部成员的身份、授予自己拥有的权限；持部门管理权限的人与部长等同。</p>
+<p class="xs muted" data-hide-need="president" style="margin-bottom:14px">演示提示：切换为会长团身份（测试用户 A）可查看全部四个页签；测试用户 D 是外联部部长，可下架活动、管理外联部成员并审核资源；测试用户 B 是 AI俱乐部部长、综合管理部骨干，可把名单里的人加入 AI俱乐部、设为会员 / 骨干 / 部长，移出本部门的会员和骨干，录入新成员，授予 AI俱乐部的部门管理权限；持部门管理权限的人与部长等同。停用、恢复和修改姓名只有会长团能做。</p>
 
 <div data-panel="content">
 <div class="card rel"><span class="mk" style="left:-8px;top:-8px">3</span>
@@ -45,36 +51,14 @@
 <div data-panel="members" hidden>
 <div class="cols">
   <div class="card rel"><span class="mk" style="left:-8px;top:-8px">4</span>
-    <div class="pad row between" style="padding-bottom:10px"><div class="seg"><a class="on">全部 312</a><a>会长团</a><a>部长</a><a>骨干</a><a>会员</a><a>有额外授权 3</a></div><div class="psearch" style="width:220px;height:36px"><i class="ic" data-i="LuSearch"></i>搜索姓名</div></div>
-    <table class="tbl mem">
-      <tr><th>姓名</th><th>部门</th><th>身份</th><th>额外授权</th></tr>
-      <!-- data-depts：所属部门和各部门身份（一人可属多个部门）；部门和整体身份两列由脚本生成 -->
-      <tr data-depts="[[&quot;AI俱乐部&quot;, &quot;部长&quot;], [&quot;综合管理部&quot;, &quot;骨干&quot;]]"><td class="b">测试用户 B</td><td></td><td></td><td><span class="tag">维护人</span></td></tr>
-      <tr class="on" data-depts="[[&quot;综合管理部&quot;, &quot;骨干&quot;]]"><td class="b">同学 G</td><td></td><td></td><td><span class="tag t-red">会长团权限</span> <span class="xs muted">至 2027-01-31</span></td></tr>
-      <tr data-depts="[[&quot;外联部&quot;, &quot;骨干&quot;]]"><td class="b">测试用户 D</td><td></td><td></td><td><span class="tag">维护人</span></td></tr>
-      <tr data-depts="[[&quot;AI俱乐部&quot;, &quot;骨干&quot;]]"><td class="b">测试用户 C</td><td></td><td></td><td><span class="muted">—</span></td></tr>
-      <tr data-depts="[]"><td class="b">测试用户 E</td><td></td><td></td><td><span class="muted">—</span></td></tr>
-    </table>
+    <!-- 与 app 一致：身份筛选、在册 / 已停用、搜索、录入新成员（会长团和部门管理者）；表格和右侧面板由下方脚本按演示名单生成 -->
+    <div class="pad row between wrap-x" style="padding-bottom:10px"><div class="seg" id="mem-role"></div>
+      <div class="row" style="gap:8px"><div class="seg" id="mem-status"></div><input class="input" id="mem-kw" aria-label="搜索姓名" placeholder="搜索姓名" style="width:180px;height:36px"><span class="btn btn-sm" id="mem-add" hidden><i class="ic" data-i="LuUserPlus"></i>录入新成员</span></div></div>
+    <div class="pad row wrap-x" id="mem-batch" style="gap:8px;padding-top:0" hidden></div>
+    <table class="tbl mem" id="mem-rows"></table>
+    <p class="pad muted small" id="mem-empty" hidden></p>
   </div>
-  <div class="card pad rel"><span class="mk" style="left:-8px;top:-8px">5</span>
-    <div class="row between"><span class="h-sec">授权 · <span id="m-name">同学 G</span></span><span class="tag t-line" id="grant-lock">会长团可修改全部</span></div>
-    <div class="small muted" style="margin:8px 0 6px">身份默认来自招新表；这里修改后记入操作日志，下学期导入名单时以名单为准</div>
-    <div class="input" style="background:#FAF9F7" id="g-base">整体身份：骨干</div>
-    <div class="small b" style="margin:14px 0 6px">身份（按部门）</div>
-    <div id="role-rows"></div>
-    <input class="input" id="role-why" aria-label="修改原因" placeholder="修改原因，如：招新补录、换届" style="height:34px;margin-top:2px;width:100%;box-sizing:border-box">
-    <div class="xs muted" id="role-note" style="margin-top:4px" hidden></div>
-    <div class="small b" style="margin:14px 0 2px">额外授权</div>
-    <div class="grant on" data-g="council"><span class="gb"><i class="ic" data-i="LuCheck"></i></span><div class="grow"><b>会长团权限</b><span>管理全社任务与贡献校准、活动内容、成员与权限和操作日志</span></div></div>
-    <div class="grant" data-g="dept_admin"><span class="gb"></span><div class="grow"><b>部门管理权限</b><span>管理指定部门任务，分配系数、确认与完整校准积分，访问部门资料</span></div></div>
-    <div class="grant" data-g="maintainer"><span class="gb"></span><div class="grow"><b>维护人</b><span>审核资源和资料，查看“仅维护人可见”的内容</span></div></div>
-    <div class="grant" data-g="content_admin"><span class="gb"></span><div class="grow"><b>内容管理</b><span>活动页内容的下架和恢复（不含成员权限）</span></div></div>
-    <div class="grid g2" style="margin-top:10px">
-      <div class="field"><div class="label">有效期至 <span class="req">*</span></div><div class="input">2027-01-31（学期末）</div></div>
-      <div class="field"><div class="label">原因</div><div class="input">协助会长团审核活动内容</div></div>
-    </div>
-    <div class="row" style="margin-top:4px"><span class="xs muted grow">变更记入操作日志；到期自动失效，换届时重新授权</span><span class="btn btn-p btn-sm" id="grant-save">保存</span></div>
-  </div>
+  <div class="card pad rel"><span class="mk" style="left:-8px;top:-8px">5</span><div id="mem-panel"></div></div>
 </div>
 </div>
 
@@ -99,6 +83,9 @@
   </table>
 </div>
 </div>
+<!-- 成员与权限的弹窗：内容由脚本按身份生成（确认停用 / 恢复、修改姓名、移出部门；录入新成员） -->
+<template id="dlg-ask"></template>
+<template id="dlg-add"></template>
 <script>
 const show = (t) => {
   document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.t === t));
@@ -107,90 +94,331 @@ const show = (t) => {
 document.querySelectorAll("#tabs a").forEach(a => a.addEventListener("click", () => show(a.dataset.t)));
 const h = location.hash, r = demoRole();
 document.getElementById("admin-roles").textContent = r.president ? "会长团权限" : [r.content && "内容管理", r.people && !r.ideas && "部长", r.ideas && "AI俱乐部部长"].filter(Boolean).join(" · ");
-document.getElementById("admin-desc").textContent = [r.content && "活动页内容的下架和恢复", r.people && "调整本部门成员的身份（会员、骨干）、授予自己拥有的权限", r.ideas && "成员提给平台的想法：回复、调整进展，提出人会收到通知"].filter(Boolean).join("；");
+document.getElementById("admin-desc").textContent = [r.content && "活动页内容的下架和恢复", r.people && "管理本部门成员：加入、设为会员 / 骨干 / 部长、移出会员和骨干，录入新成员，授予本部门的部门管理权限", r.ideas && "成员提给平台的想法：回复、调整进展，提出人会收到通知"].filter(Boolean).join("；");
 const allowed = ["content", "members", "ideas", "log"].filter(t => r.president || (t === "content" && r.content) || (t === "members" && r.people) || (t === "ideas" && r.ideas));
 const want = ["members", "ideas", "content", "log"].find(t => h.includes(t));
 show(allowed.includes(want) ? want : allowed[0]);
-// 成员与权限（与 app 一致）：会长团可授予全部权限、修改任何人的身份；
-// 部长只能授予自己拥有的权限（测试用户 B：AI俱乐部的部门管理），只能在会员和骨干之间调整本部门成员的身份；都不能改自己
+// 成员与权限（与 app 一致）
+// 会长团：修改任何人在任何部门的身份、加入或移出任何部门、设置会长团，授予会长团权限和任何部门的部门管理权限，录入新成员，停用 / 恢复（可批量）、修改姓名。
+// 部门管理者（部长或部门管理权限，二者等价；演示中测试用户 B 管 AI俱乐部）只管本部门：设为会员 / 骨干 / 部长，把名单里的人加入本部门，
+// 移出本部门的会员和骨干，录入新成员到本部门，只能授予所管部门的部门管理权限；不能改其他部门和会长团成员。都不能改自己。
+// “维护人”“内容管理”授权 2026-11-21 已取消：资源审核、活动下架按身份获得。
 const DEPTS = { 1: "AI俱乐部", 2: "外联部", 3: "综合管理部" };
-const grantable = g => r.president || (r.people && (g === "dept_admin" || (g === "maintainer" && r.maintainer) || (g === "content_admin" && r.content)));
-document.getElementById("grant-lock").textContent = r.president ? "会长团可修改全部" : "部门管理者可授予自己拥有的权限";
-document.querySelectorAll(".grant").forEach(g => {
-  if (!grantable(g.dataset.g)) { g.style.opacity = ".5"; g.style.cursor = "not-allowed"; g.title = "只能授予自己拥有的权限"; return; }
-  g.addEventListener("click", () => g.classList.toggle("on"));
-});
-let memberRow = null;
 const RANK = ["会员", "骨干", "部长"];
-const cell = (tr, i) => tr.children[i].textContent.trim();
-const deptsOf = tr => JSON.parse(tr.dataset.depts);
-const overall = tr => tr.dataset.president ? "会长团" : deptsOf(tr).reduce((top, [, x]) => RANK.indexOf(x) > RANK.indexOf(top) ? x : top, "会员");
-function paintRow(tr) {
-  const ds = deptsOf(tr);
-  tr.children[1].textContent = !ds.length ? "—" : ds.length === 1 ? ds[0][0] : ds.map(([d, x]) => `${d}（${x}）`).join("、");
-  tr.children[2].textContent = overall(tr);
+const GRANT = {
+  council: ["会长团权限", "等同会长团：全社工作与积分校准、成员与权限、资源审核、活动下架、操作日志"],
+  dept_admin: ["部门管理权限", "等同该部门部长：管理部门成员与工作、确认与校准积分、活动下架；外联部的还负责资源审核"],
+};
+const council = !!r.president, esc = demoEscape;
+const manages = d => council || (!!r.people && d === DEPTS[r.dept]);
+const deptChoices = Object.values(DEPTS).filter(manages);
+// 演示名单：一人可属多个部门，各有身份；手机号只用来判断录入时是否已在名单，列表里不显示。已停用的往期成员“同学 G”与 app 演示数据一致
+const members = [
+  { id: 1, name: "测试用户 A", phone: "13800000001", president: true, depts: [["综合管理部", "骨干"]] },
+  { id: 2, name: "测试用户 B", phone: "13800000002", depts: [["AI俱乐部", "部长"], ["综合管理部", "骨干"]] },
+  { id: 7, name: "同学 G", phone: "13800000007", depts: [["综合管理部", "骨干"]], grants: [{ g: "council", until: "2027-01-31", why: "协助会长团审核活动内容" }] },
+  { id: 4, name: "测试用户 D", phone: "13800000004", depts: [["外联部", "骨干"]] },
+  { id: 3, name: "测试用户 C", phone: "13800000003", depts: [["AI俱乐部", "骨干"]] },
+  { id: 5, name: "测试用户 E", phone: "13800000005", depts: [] },
+  { id: 8, name: "同学 G", phone: "13800000008", depts: [["外联部", "骨干"]], active: false },
+].map(m => ({ active: true, president: false, grants: [], ...m }));
+// 批量导入的演示预览：状态按当前名单判断（已在名单跳过；往期成员只有会长团能恢复）
+const IMPORT_DEMO = [
+  { name: "测试用户 F", phone: "13800000006", dept: "AI俱乐部", role: "骨干" },
+  { name: "测试用户 C", phone: "13800000003", dept: "AI俱乐部", role: "骨干" },
+  { name: "同学 G", phone: "13800000008", dept: "AI俱乐部", role: "骨干" },
+  { name: "测试用户 E", phone: "13800000005", dept: "不存在部", role: "会员", err: "没有「不存在部」这个部门" },
+];
+const overall = m => m.president ? "会长团" : m.depts.length ? m.depts.reduce((top, [, x]) => RANK.indexOf(x) > RANK.indexOf(top) ? x : top, "会员") : m.base || "会员";
+const deptsText = m => !m.depts.length ? "—" : m.depts.length === 1 ? m.depts[0][0] : m.depts.map(([d, x]) => `${d}（${x}）`).join("、");
+const grantText = g => GRANT[g.g][0] + (g.dept ? `（${g.dept}）` : "");
+const said = why => why ? "：" + why : "";
+function addLog(text) {
+  document.querySelector('[data-panel="log"] tr').insertAdjacentHTML("afterend", `<tr><td class="small">刚刚</td><td>${r.title.split(" · ").pop()} · ${r.name}</td><td class="small">${esc(text)}</td></tr>`);
 }
-const myDepts = r.president ? [] : [DEPTS[r.dept]];   // 演示中测试用户 B 管理 AI俱乐部（部长身份；持部门管理权限的人同样适用）
-function pickMember(tr) {
-  memberRow = tr;
-  document.querySelectorAll("[data-panel=members] .tbl.mem tr").forEach(x => x.classList.toggle("on", x === tr));
-  const name = cell(tr, 0), self = name === r.name, ds = deptsOf(tr);
-  document.getElementById("m-name").textContent = name;
-  document.getElementById("g-base").textContent = "整体身份：" + overall(tr);
-  const choices = r.president ? RANK : ["会员", "骨干"];
-  const locked = ([d, x]) => self || (!r.president && (!myDepts.includes(d) || overall(tr) === "会长团" || !choices.includes(x)));
-  const line = (title, value, opts, lock) => `<div class="row" style="gap:8px;margin-bottom:6px"><span class="small grow">${title}</span>
-    <select class="input" aria-label="${title}身份" data-key="${title}" style="width:110px;height:32px" ${lock ? "disabled" : ""}>${(lock ? [value] : opts).map(o => `<option ${o === value ? "selected" : ""}>${o}</option>`).join("")}</select>
-    <span class="btn btn-sm" data-role-save="${title}" style="${lock ? "opacity:.5" : ""}">修改</span></div>`;
-  let html = ds.map(([d, x]) => line(d, x, choices, locked([d, x]))).join("") || '<div class="xs muted" style="margin-bottom:6px">不属于任何部门</div>';
-  if (r.president) {
-    html += line("会长团", tr.dataset.president ? "是" : "否", ["是", "否"], self);
-    const rest = Object.values(DEPTS).filter(d => !ds.some(([x]) => x === d));
-    if (!self && rest.length) html += `<div class="row" style="gap:8px;margin-bottom:6px"><select class="input grow" aria-label="加入部门" style="height:32px">${rest.map(d => `<option>${d}</option>`).join("")}</select>
-      <select class="input" aria-label="加入后的身份" style="width:110px;height:32px">${RANK.map(o => `<option ${o === "骨干" ? "selected" : ""}>${o}</option>`).join("")}</select><span class="btn btn-sm" data-role-join>加入</span></div>`;
-  }
-  document.getElementById("role-rows").innerHTML = html;
-  const note = document.getElementById("role-note");
-  note.hidden = !(self || (!r.president && ds.some(locked)));
-  note.textContent = self ? "不能修改自己的身份" : "部门管理者只能在会员和骨干之间调整本部门成员的身份";
-  const why = () => document.getElementById("role-why").value.trim();
-  document.querySelectorAll("[data-role-save]").forEach(b => b.onclick = () => {
-    const key = b.dataset.roleSave, pick = document.querySelector(`#role-rows select[data-key="${key}"]`);
-    if (pick.disabled) return;
-    if (key === "会长团") {
-      const on = pick.value === "是"; if (on === !!tr.dataset.president) return toast("身份没有变化");
-      if (!why()) return toast("请填写修改原因");
-      const text = on ? `把${name}设为会长团：${why()}` : `取消${name}的会长团身份：${why()}`;
-      if (on) tr.dataset.president = "1"; else delete tr.dataset.president;
-      return done(text);
-    }
-    const cur = ds.find(([d]) => d === key)[1];
-    if (pick.value === cur) return toast("身份没有变化");
-    if (!why()) return toast("请填写修改原因");
-    const text = `把${name}在${key}的身份从${cur}改为${pick.value}：${why()}`;
-    tr.dataset.depts = JSON.stringify(ds.map(([d, x]) => [d, d === key ? pick.value : x]));
-    done(text);
+let memStatus = "active", roleF = "", kw = "", picked = [], curId = 7, shown = [];
+
+// 确认弹窗（与 app 的 prompt 一致）：标题、说明、一个输入框；确认按钮可标红
+function ask({ title, note = "", label = "原因（选填）", placeholder = "", value = "", ok = "确定", danger = false, need = "" }, then) {
+  document.getElementById("dlg-ask").innerHTML = `<div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="hd"><b style="font-size:16px">${esc(title)}</b><span class="grow"></span><span class="icon-btn x" data-close>×</span></div>
+    <div class="bd">${note ? `<div class="small" style="margin-bottom:10px">${note}</div>` : ""}<div class="label">${label}</div><textarea class="input textarea" aria-label="${label}" placeholder="${placeholder}" style="width:100%;min-height:64px">${esc(value)}</textarea></div>
+    <div class="fd"><span class="grow"></span><span class="btn" data-close>取消</span><span class="btn ${danger ? "btn-danger" : "btn-p"}" data-ask-ok>${ok}</span></div></div>`;
+  openDlg("ask");
+  const box = document.getElementById("gmask"), input = box.querySelector("textarea");
+  input.focus();
+  box.querySelector("[data-ask-ok]").onclick = () => { const v = input.value.trim(); if (need && !v) return toast(need); closeDlg(); then(v); };
+}
+
+// 停用 / 恢复（只有会长团，可批量）：停用即退出学社名单，同时收回额外授权；录过的内容都保留
+function setActive(list, active) {
+  const names = list.map(m => m.name), who = names.length > 3 ? `${names.slice(0, 3).join("、")} 等 ${names.length} 人` : names.join("、");
+  ask({ title: `${active ? "恢复" : "停用"} ${who}`, ok: active ? "恢复" : "停用", danger: !active, placeholder: active ? "如：重新加入" : "如：换届、问卷误填",
+    note: active ? "恢复后对方重新打开页面或重新登录即可使用成员功能，部门和身份保持停用前的样子。"
+      : "停用后：立即不能再以成员身份使用平台，选人时不再列出；录过的资源、资料和工作记录都保留，作为对接人的资源显示“已离任”，请在资源里移交给其他人。" }, why => {
+    list.forEach(m => { m.active = active; if (!active) m.grants = []; addLog(`${active ? "恢复" : "停用"}${m.name}${said(why)}`); });
+    picked = []; renderMembers(); toast(`已${active ? "恢复" : "停用"} ${list.length} 人`);
   });
-  const join = document.querySelector("[data-role-join]");
-  if (join) join.onclick = () => {
-    const d = document.querySelector('[aria-label="加入部门"]').value, x = document.querySelector('[aria-label="加入后的身份"]').value;
-    if (!why()) return toast("请填写修改原因");
-    const text = `把${name}加入${d}，身份为${x}：${why()}`;
-    tr.dataset.depts = JSON.stringify([...ds, [d, x]]);
-    done(text);
-  };
-  function done(text) {
-    paintRow(tr); pickMember(tr);
-    document.querySelector('[data-panel="log"] tr').insertAdjacentHTML("afterend", `<tr><td class="small">刚刚</td><td>${r.title.split(" · ").pop()} · ${r.name}</td><td class="small">${demoEscape(text)}</td></tr>`);
-    document.getElementById("role-why").value = ""; toast(`已修改，${name} 重新登录后生效`);
-  }
-  const tags = cell(tr, 3);
-  const has = { council: tags.includes("会长团权限"), maintainer: tags.includes("维护人"), content_admin: tags.includes("内容管理"), dept_admin: tags.includes("部门管理") };
-  document.querySelectorAll(".grant").forEach(g => g.classList.toggle("on", !!has[g.dataset.g]));
 }
-document.querySelectorAll("[data-panel=members] .tbl.mem tr").forEach((tr, i) => { if (i) { paintRow(tr); tr.style.cursor = "pointer"; tr.onclick = () => pickMember(tr); } });
-pickMember(document.querySelector("[data-panel=members] .tbl.mem tr.on"));
-document.getElementById("grant-save").onclick = () => toast(`已保存，${cell(memberRow, 0)} 下次登录生效`);
+
+// 录入新成员（单个和批量共用，与 app 的 add_member 一致）：往期成员按这次的部门和身份恢复为在册
+function enroll({ name, phone, depts, president }, why) {
+  const ds = depts.map(([d, x]) => `${d}（${x}）`).join("、");
+  const desc = `${ds ? "：" + ds : ""}${president ? (ds ? "，" : "：") + "会长团" : ds ? "" : "：骨干（未分配部门）"}${said(why)}`;
+  let m = members.find(x => x.phone === phone);
+  if (m) addLog(`恢复往期成员${name}${m.name !== name ? `（原名${m.name}）` : ""}${desc}`);
+  else { m = { id: Math.max(...members.map(x => x.id)) + 1, phone, grants: [] }; members.push(m); addLog(`录入新成员${name}${desc}`); }
+  return Object.assign(m, { name, depts, president, active: true, base: depts.length ? undefined : "骨干" });
+}
+
+function renderMembers() {
+  const base = members.filter(m => m.active === (memStatus === "active"));
+  shown = base.filter(m => (!roleF || (roleF === "grant" ? m.grants.length : overall(m) === roleF)) && (!kw || m.name.includes(kw)));
+  const cur = shown.find(m => m.id === curId) || shown[0] || null;
+  const pickable = shown.filter(m => m.id !== r.id), all = pickable.length > 0 && pickable.every(m => picked.includes(m.id));
+  document.getElementById("mem-role").innerHTML = [["", `全部 ${base.length}`], ["会长团"], ["部长"], ["骨干"], ["会员"], ["grant", `有额外授权 ${base.filter(m => m.grants.length).length}`]]
+    .map(([k, t = k]) => `<a class="${k === roleF ? "on" : ""}" data-f="${k}">${t}</a>`).join("");
+  document.getElementById("mem-status").innerHTML = `<a class="${memStatus === "active" ? "on" : ""}" data-s="active">在册</a><a class="${memStatus === "inactive" ? "on" : ""}" data-s="inactive">已停用 ${members.filter(m => !m.active).length}</a>`;
+  const bar = document.getElementById("mem-batch");
+  bar.hidden = !council || !picked.length;
+  bar.innerHTML = `<span class="small grow">已选 ${picked.length} 人</span><span class="btn btn-sm" data-unpick>取消选择</span><span class="btn btn-sm ${memStatus === "active" ? "dg" : "btn-p"}" data-batch>${memStatus === "active" ? "停用所选" : "恢复所选"}</span>`;
+  // 会长团看到勾选列（含全选，不能勾自己）
+  document.getElementById("mem-rows").innerHTML = `<tr>${council ? `<th style="width:36px"><input type="checkbox" aria-label="全选" data-all ${all ? "checked" : ""} ${pickable.length ? "" : "disabled"}></th>` : ""}<th>姓名</th><th>部门</th><th>身份</th><th>额外授权</th></tr>` +
+    shown.map(m => `<tr data-id="${m.id}" class="${m === cur ? "on" : ""}">${council ? `<td class="pick"><input type="checkbox" aria-label="选择${esc(m.name)}" ${m.id === r.id ? 'disabled title="不能选择自己"' : ""} ${picked.includes(m.id) ? "checked" : ""}></td>` : ""}<td class="b">${esc(m.name)}</td><td>${deptsText(m)}</td><td>${overall(m)}</td>
+      <td>${m.grants.map(g => `<span class="tag t-red">${grantText(g)}</span> <span class="xs muted">至 ${g.until}</span>`).join(" ") || '<span class="muted">—</span>'}</td></tr>`).join("");
+  const box = document.querySelector("[data-all]");
+  if (box) box.indeterminate = !all && picked.length > 0;
+  const empty = document.getElementById("mem-empty");
+  empty.hidden = shown.length > 0;
+  empty.textContent = memStatus === "inactive" && !kw && !roleF ? "没有已停用的成员" : "没有符合条件的成员";
+  renderPanel(cur);
+}
+
+function renderPanel(m) {
+  const box = document.getElementById("mem-panel");
+  if (!m) { box.innerHTML = '<p class="muted small">没有符合条件的成员</p>'; return; }
+  const self = m.id === r.id;
+  // 标题旁：会长团（不是本人时）可修改姓名、停用或恢复
+  const manage = council && !self ? `<span class="row" style="gap:6px"><span class="btn btn-sm" data-rename>修改姓名</span><span class="btn btn-sm ${m.active ? "dg" : ""}" data-active>${m.active ? "停用" : "恢复"}</span></span>` : "";
+  if (!m.active) {
+    box.innerHTML = `<div class="row between"><span class="h-sec">${esc(m.name)}</span>${manage}</div>
+      <div class="notice n-gray" style="margin-top:12px"><i class="ic" data-i="LuCircleAlert"></i><div>已停用：不能以成员身份使用平台，选人时不再列出；录过的资源、资料和工作记录都保留。${council ? "恢复后部门和身份保持停用前的样子。" : "需要恢复请联系会长团。"}</div></div>
+      <div class="input" style="background:#FAF9F7;margin-top:12px" id="g-base">停用前：${overall(m)}${m.depts.length ? " · " + deptsText(m) : ""}</div>`;
+  } else {
+    const roleLocked = d => self || (!council && (!manages(d) || m.president));
+    const removable = (d, x) => !self && (council || (manages(d) && !m.president && (x === "会员" || x === "骨干")));
+    const joinable = Object.values(DEPTS).filter(d => !m.depts.some(([x]) => x === d) && (council || (manages(d) && !m.president)));
+    const line = (title, value, opts, lock, remove) => `<div class="row" style="gap:8px;margin-bottom:6px"><span class="small grow">${title}</span>
+      <select class="input" aria-label="${title}身份" data-key="${title}" style="width:100px;height:32px" ${lock ? "disabled" : ""}>${(lock ? [value] : opts).map(o => `<option ${o === value ? "selected" : ""}>${o}</option>`).join("")}</select>
+      <span class="btn btn-sm" data-role-save="${title}" style="${lock ? "opacity:.5" : ""}">修改</span>${remove ? `<span class="btn btn-sm dg" data-role-remove="${title}" aria-label="移出${title}">移出</span>` : ""}</div>`;
+    let rows = m.depts.map(([d, x]) => line(d, x, RANK, roleLocked(d), removable(d, x))).join("") || '<div class="xs muted" style="margin-bottom:6px">尚未加入部门</div>';
+    if (council) rows += line("会长团", m.president ? "是" : "否", ["是", "否"], self);
+    if (!self && joinable.length) rows += `<div class="row" style="gap:8px;margin-bottom:6px"><select class="input grow" aria-label="加入部门" style="height:32px">${joinable.map(d => `<option>${d}</option>`).join("")}</select>
+      <select class="input" aria-label="加入后的身份" style="width:100px;height:32px">${RANK.map(o => `<option ${o === "骨干" ? "selected" : ""}>${o}</option>`).join("")}</select><span class="btn btn-sm" data-role-join>加入</span></div>`;
+    const noted = self || (!council && m.depts.some(([d]) => roleLocked(d)));
+    // 额外授权只有两种；部门管理者只能授予所管部门的部门管理权限，不能给自己授权
+    const has = k => m.grants.find(g => g.g === k);
+    const editable = k => !(self && !council) && (council || (!!r.people && k === "dept_admin" && (!has(k) || manages(has(k).dept))));
+    let sel = Object.keys(GRANT).filter(has), gDept = has("dept_admin")?.dept || deptChoices[0];
+    const g0 = m.grants[0];
+    box.innerHTML = `<div class="row between"><span class="h-sec">授权 · <span id="m-name">${esc(m.name)}</span></span>${manage}</div>
+      <div class="small muted" style="margin:8px 0 6px">身份按部门设置；批量导入时已在名单的人会跳过，身份在这里修改。</div>
+      <div class="input" style="background:#FAF9F7" id="g-base">整体身份：${overall(m)}</div>
+      <div class="small b" style="margin:14px 0 6px">身份（按部门）</div>
+      <div id="role-rows">${rows}</div>
+      <input class="input" id="role-why" aria-label="修改原因" placeholder="修改原因（选填），如：招新补录、换届" style="height:34px;margin-top:2px;width:100%">
+      <div class="xs muted" id="role-note" style="margin-top:4px" ${noted ? "" : "hidden"}>${self ? "不能修改自己的身份" : "部门管理者只能修改本部门的身份，不能修改会长团成员"}</div>
+      <div class="small b" style="margin:14px 0 2px">额外授权</div>
+      <div id="grant-list"></div>
+      <div class="grid g2" style="margin-top:10px">
+        <div class="field"><div class="label">有效期至 <span class="req">*</span></div><div class="input">${g0?.until || "2027-01-31"}（学期末）</div></div>
+        <div class="field"><div class="label">原因（选填）</div><div class="input ${g0?.why ? "" : "ph"}">${esc(g0?.why || "填写授权原因")}</div></div>
+      </div>
+      <div class="row" style="margin-top:4px"><span class="xs muted grow">变更记入操作日志；到期自动失效，换届时重新授权</span><span class="btn btn-p btn-sm" id="grant-save" style="${Object.keys(GRANT).some(editable) ? "" : "opacity:.5"}">保存</span></div>`;
+    const drawGrants = () => {
+      document.getElementById("grant-list").innerHTML = Object.entries(GRANT).map(([k, [t, d]]) => `<div class="grant ${sel.includes(k) ? "on" : ""}" data-g="${k}" ${editable(k) ? "" : 'style="opacity:.5;cursor:not-allowed" title="只能授予自己拥有的权限"'}><span class="gb"><i class="ic" data-i="LuCheck"></i></span><div class="grow"><b>${t}</b><span>${d}</span>${k === "dept_admin" && sel.includes(k) && editable(k)
+        ? `<div class="row wrap-x" style="gap:6px;margin-top:6px">${deptChoices.map(x => `<a class="chip ${x === gDept ? "on" : ""}" style="height:26px;cursor:pointer" data-gd="${x}">${x}</a>`).join("")}</div>` : ""}</div></div>`).join("");
+      renderIcons();
+    };
+    drawGrants();
+    document.getElementById("grant-list").onclick = e => {
+      const chip = e.target.closest("[data-gd]");
+      if (chip) { gDept = chip.dataset.gd; return drawGrants(); }
+      const g = e.target.closest(".grant");
+      if (!g || !editable(g.dataset.g)) return;
+      sel = sel.includes(g.dataset.g) ? sel.filter(x => x !== g.dataset.g) : [...sel, g.dataset.g];
+      drawGrants();
+    };
+    document.getElementById("grant-save").onclick = () => {
+      if (!Object.keys(GRANT).some(editable)) return;
+      const next = [...m.grants.filter(g => !editable(g.g)), ...sel.filter(editable).map(k => ({ ...has(k), g: k, dept: k === "dept_admin" ? gDept : undefined, until: has(k)?.until || "2027-01-31" }))];
+      const before = m.grants.map(grantText), after = next.map(grantText);
+      before.filter(t => !after.includes(t)).forEach(t => addLog(`收回${m.name}的${t}`));
+      next.filter(g => !before.includes(grantText(g))).forEach(g => addLog(`授予${m.name}${grantText(g)}，至 ${g.until}`));
+      m.grants = next; renderMembers(); toast(`已保存，${esc(m.name)} 会收到通知，页面自动更新`);
+    };
+    // 修改身份、加入、移出：原因选填，记入操作日志并通知本人
+    const why = () => document.getElementById("role-why").value.trim();
+    const done = (text, msg = "已修改") => { addLog(text); renderMembers(); toast(`${msg}，${esc(m.name)} 会收到通知，页面自动更新`); };
+    box.querySelectorAll("[data-role-save]").forEach(b => b.onclick = () => {
+      const key = b.dataset.roleSave, pick = box.querySelector(`select[data-key="${key}"]`);
+      if (pick.disabled) return;
+      if (key === "会长团") {
+        const on = pick.value === "是";
+        if (on === m.president) return toast("身份没有变化");
+        const text = on ? `把${m.name}设为会长团${said(why())}` : `取消${m.name}的会长团身份${said(why())}`;
+        m.president = on; return done(text);
+      }
+      const cur = m.depts.find(([d]) => d === key)[1];
+      if (pick.value === cur) return toast("身份没有变化");
+      const text = `把${m.name}在${key}的身份从${cur}改为${pick.value}${said(why())}`;
+      m.depts = m.depts.map(([d, x]) => [d, d === key ? pick.value : x]); done(text);
+    });
+    box.querySelectorAll("[data-role-remove]").forEach(b => b.onclick = () => {
+      const key = b.dataset.roleRemove, cur = m.depts.find(([d]) => d === key)[1];
+      ask({ title: `${m.name}：移出${key}`, value: why(), placeholder: "如：退出部门、换届", ok: "移出", danger: true }, w => {
+        const before = overall(m);
+        m.depts = m.depts.filter(([d]) => d !== key);
+        if (!m.depts.length) m.base = before === "会员" ? "会员" : "骨干";   // 移出最后一个部门：骨干仍是骨干（未分配部门），会员仍是会员
+        done(`把${m.name}移出${key}（原为${cur}）${said(w)}`, "已移出");
+      });
+    });
+    const join = box.querySelector("[data-role-join]");
+    if (join) join.onclick = () => {
+      const d = box.querySelector('[aria-label="加入部门"]').value, x = box.querySelector('[aria-label="加入后的身份"]').value;
+      const text = `把${m.name}加入${d}，身份为${x}${said(why())}`;
+      m.depts = [...m.depts, [d, x]]; done(text);
+    };
+  }
+  if (manage) {
+    box.querySelector("[data-active]").onclick = () => setActive([m], !m.active);
+    box.querySelector("[data-rename]").onclick = () => ask({ title: `修改姓名 · ${m.name}`, label: "新姓名", value: m.name, need: "请填写姓名" }, name => {
+      if (name === m.name) return;
+      ask({ title: `把“${m.name}”改为“${name}”`, placeholder: "如：问卷里填错了名字" }, w => { addLog(`把“${m.name}”改名为“${name}”${said(w)}`); m.name = name; renderMembers(); toast("已修改姓名"); });
+    });
+  }
+  renderIcons();
+}
+
+// 录入新成员：单个录入 / 批量导入（与 app 的 AddMember、MemberImport 一致）。原型里批量导入的预览是演示数据
+function openAdd() {
+  let rows = [[council ? "" : deptChoices[0], "骨干"]], president = false;
+  const imp = IMPORT_DEMO.map(x => ({ ...x }));
+  document.getElementById("dlg-add").innerHTML = `<div class="dlg" role="dialog" aria-modal="true" aria-label="录入新成员">
+  <div class="hd"><b style="font-size:16px">录入新成员</b><span class="grow"></span><span class="icon-btn x" data-close>×</span></div>
+  <div class="bd">
+    <div class="seg" style="margin-bottom:14px"><a class="on" data-mode="one">单个录入</a><a data-mode="batch">批量导入</a></div>
+    <div data-part="one">
+      <div class="field"><div class="label">姓名 <span class="req">*</span></div><input class="input" aria-label="新成员姓名" maxlength="30" style="width:100%"></div>
+      <div class="field"><div class="label">手机号 <span class="req">*</span></div><input class="input" aria-label="新成员手机号" maxlength="13" placeholder="11 位手机号" style="width:100%"><div class="xs muted" style="margin-top:4px">成员用此号码登录，保存后号码不再显示。</div></div>
+      ${council ? '<div class="field"><div class="label">会长团</div><div class="seg"><a class="on" data-pres="no">否</a><a data-pres="yes">是</a></div></div>' : ""}
+      <div class="field"><div class="label" data-dept-label></div><div data-rows></div><div class="xs muted" data-dept-hint style="margin-top:2px"></div></div>
+      <div class="field" style="margin-bottom:0"><div class="label">原因（选填）</div><input class="input" aria-label="录入原因" maxlength="200" placeholder="如：招新补录" style="width:100%"></div>
+    </div>
+    <div data-part="batch" hidden>
+      <div class="row between wrap-x" style="margin-bottom:12px"><div class="seg"><a class="on" data-from-pick="file">上传表格</a><a data-from-pick="text" data-ai>粘贴文字（AI 解析）</a></div><a class="lnk" data-tpl style="cursor:pointer"><i class="ic" data-i="LuDownload"></i>下载表格模板</a></div>
+      <div data-from="file"><span class="btn btn-sm" data-file><i class="ic" data-i="LuUpload"></i>重新选择（当前：2026秋招新名单.xlsx）</span>
+        <div class="xs muted" style="margin-top:6px">表格在浏览器里按列读取，不经过 AI。一人属于多个部门时写多行（同一手机号，每个部门一行），第一行的部门是主部门。</div></div>
+      <div data-from="text" hidden><textarea class="input textarea" aria-label="成员名单文字" style="width:100%" placeholder="如群接龙：&#10;1. 测试用户 F 138xxxxxxxx AI俱乐部 骨干&#10;2. 同学 G 138xxxxxxxx AI俱乐部"></textarea>
+        <div class="row between wrap-x" style="margin-top:6px"><span class="xs muted">手机号会先换成编号再交给 AI，号码本身不发给模型。</span><span class="btn btn-sm" data-ai data-parse><i class="ic" data-i="LuSparkles"></i>AI 解析</span></div></div>
+      <div class="small" data-imp-sum style="margin:14px 0 6px"></div>
+      <div style="border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:380px"><table class="tbl imp" data-imp></table></div>
+    </div>
+  </div>
+  <div class="fd" data-part="one"><span class="grow"></span><span class="btn" data-close>取消</span><span class="btn btn-p" data-add-save>录入</span></div>
+  <div class="fd" data-part="batch" hidden><input class="input grow" aria-label="批量录入原因" maxlength="200" placeholder="原因（选填），如：2026 秋招新" style="height:38px"><span class="btn" data-close>取消</span><span class="btn btn-p" data-import></span></div>
+</div>`;
+  openDlg("add");
+  const box = document.querySelector("#gmask .dlg");
+  // 部门与身份：可添加多个部门，各选身份；部门管理者只能选自己管的部门
+  const drawRows = () => {
+    const used = d => rows.some(([x]) => x === d);
+    box.querySelector("[data-rows]").innerHTML = rows.map(([d, x], i) => `<div class="row" style="gap:8px;margin-bottom:8px"><select class="input grow" aria-label="新成员部门${i + 1}" data-row="${i}" style="height:36px">${council ? '<option value="">不指定部门</option>' : ""}${deptChoices.filter(o => o === d || !used(o)).map(o => `<option ${o === d ? "selected" : ""}>${o}</option>`).join("")}</select>
+      <select class="input" aria-label="新成员身份${i + 1}" data-row-role="${i}" style="width:100px;height:36px">${RANK.map(o => `<option ${o === x ? "selected" : ""}>${o}</option>`).join("")}</select>${rows.length > 1 ? `<span class="btn btn-sm" data-row-del="${i}" aria-label="删除第${i + 1}个部门">删除</span>` : ""}</div>`).join("") +
+      (rows.length < deptChoices.length ? '<span class="btn btn-sm" data-row-add>+ 再加一个部门</span>' : "");
+    box.querySelector("[data-dept-label]").innerHTML = `${council && president ? "部门与身份（选填）" : "部门与身份"}${council ? "" : ' <span class="req">*</span>'}`;
+    box.querySelector("[data-dept-hint]").textContent = !council ? "可添加多个自己管理的部门，各选身份" : president ? "会长团可以不填部门；如有所属部门可添加，第一个为主部门" : "可添加多个部门，各选身份，第一个为主部门；都不选时为骨干（未分配部门）";
+  };
+  const impState = x => {
+    const k = members.find(m => m.phone === x.phone);
+    return x.err ? ["err", `<span class="xs" style="color:#C2413B">${x.err}</span>`] : k?.active ? ["skip", '<span class="xs muted">已在名单，跳过</span>']
+      : k ? (council ? ["todo", '<span class="tag t-amber">往期成员，将恢复</span>'] : ["skip", '<span class="xs muted">往期成员，需会长团恢复</span>']) : ["todo", '<span class="tag t-blue">新成员</span>'];
+  };
+  const drawImport = () => {
+    const st = imp.map(impState), todo = st.filter(([s]) => s === "todo").length, bad = st.filter(([s]) => s === "err").length;
+    box.querySelector("[data-imp-sum]").innerHTML = `共 ${imp.length} 行，${imp.length - bad} 人可录入（其中 ${todo} 人待录入）${bad ? `<span style="color:#C2413B">，${bad} 行有问题，改好或删掉后才会录入</span>` : ""}`;
+    box.querySelector("[data-imp]").innerHTML = `<tr><th>姓名</th><th>手机号</th><th>部门</th><th>部门身份</th>${council ? "<th>会长团</th>" : ""}<th>状态</th><th></th></tr>` +
+      imp.map((x, i) => `<tr><td>${esc(x.name)}</td><td>${x.phone}</td><td>${x.err ? '<span class="xs" style="color:#C2413B">请重新选择</span>' : x.dept}</td><td>${x.role}</td>${council ? `<td><input type="checkbox" aria-label="第${i + 1}行会长团" data-pres-row="${i}" ${x.president ? "checked" : ""}></td>` : ""}<td>${st[i][1]}</td><td><span class="btn btn-sm btn-ghost" data-imp-del="${i}" aria-label="删除第${i + 1}行">删除</span></td></tr>`).join("");
+    const go = box.querySelector("[data-import]");
+    go.textContent = `录入 ${todo} 人`; go.style.opacity = todo ? "" : ".5";
+  };
+  drawRows(); drawImport(); renderIcons();
+  const finish = m => { memStatus = "active"; roleF = ""; kw = ""; picked = []; document.getElementById("mem-kw").value = ""; curId = m.id; closeDlg(); renderMembers(); };
+  function saveOne() {
+    const val = l => box.querySelector(`[aria-label="${l}"]`).value.trim();
+    const name = val("新成员姓名"), phone = val("新成员手机号").replace(/\D/g, ""), ds = rows.filter(([d]) => d);
+    if (!name) return toast("请填写姓名");
+    if (!/^1\d{10}$/.test(phone)) return toast("手机号要是 11 位");
+    if (!ds.length && !council) return toast("请选择你管理的部门");
+    if (ds.length < rows.length && rows.length > 1) return toast("请为每一行选择部门，或删掉多余的行");
+    const known = members.find(m => m.phone === phone);
+    if (known?.active) return toast("这个手机号已在名单中，身份请在列表里修改");
+    if (known && !council) return toast("这是往期成员，需会长团恢复");
+    finish(enroll({ name, phone, depts: ds.map(([d, x]) => [d, x]), president: council && president }, val("录入原因")));
+    toast(`已录入 ${esc(name)}，对方用这个手机号登录即可`);
+  }
+  function runImport() {
+    const todo = imp.filter(x => impState(x)[0] === "todo");
+    if (!todo.length) return;
+    const why = box.querySelector('[aria-label="批量录入原因"]').value.trim();
+    finish(todo.map(x => enroll({ name: x.name, phone: x.phone, depts: [[x.dept, x.role]], president: !!x.president }, why)).pop());
+    toast(`已录入 ${todo.length} 人，对方用手机号登录即可`);
+  }
+  box.onchange = e => {
+    const t = e.target, d = t.dataset;
+    if (d.row) { rows[d.row][0] = t.value; drawRows(); }
+    if (d.rowRole) rows[d.rowRole][1] = t.value;
+    if (d.presRow) imp[d.presRow].president = t.checked;
+  };
+  box.onclick = e => {
+    const at = s => e.target.closest(s);
+    if (at("[data-mode]")) {
+      const batch = at("[data-mode]").dataset.mode === "batch";
+      box.querySelectorAll("[data-part]").forEach(x => { x.hidden = (x.dataset.part === "batch") !== batch; });
+      box.style.width = batch ? "920px" : "";   // 批量导入加宽，放得下预览表格
+    } else if (at("[data-pres]")) { president = at("[data-pres]").dataset.pres === "yes"; drawRows(); }
+    else if (at("[data-row-add]")) { rows.push([council ? "" : deptChoices.find(d => !rows.some(([x]) => x === d)), "骨干"]); drawRows(); }
+    else if (at("[data-row-del]")) { rows.splice(Number(at("[data-row-del]").dataset.rowDel), 1); drawRows(); }
+    else if (at("[data-from-pick]")) { const s = at("[data-from-pick]").dataset.fromPick; box.querySelectorAll("[data-from]").forEach(x => { x.hidden = x.dataset.from !== s; }); }
+    else if (at("[data-tpl]")) toast("（演示）已下载 成员导入模板.csv：姓名、手机号、部门、部门身份、会长团");
+    else if (at("[data-file]")) toast("（演示）选择 .xlsx 或 .csv 文件，在浏览器里按列读取");
+    else if (at("[data-parse]")) toast("（演示）已按内置模板“成员名单”解析，结果见下方预览");
+    else if (at("[data-imp-del]")) { imp.splice(Number(at("[data-imp-del]").dataset.impDel), 1); drawImport(); }
+    else if (at("[data-add-save]")) saveOne();
+    else if (at("[data-import]")) runImport();
+  };
+}
+
+document.getElementById("mem-role").onclick = e => { const a = e.target.closest("[data-f]"); if (a) { roleF = a.dataset.f; picked = []; renderMembers(); } };
+document.getElementById("mem-status").onclick = e => { const a = e.target.closest("[data-s]"); if (a) { memStatus = a.dataset.s; picked = []; renderMembers(); } };
+document.getElementById("mem-kw").oninput = e => { kw = e.target.value.trim(); picked = []; renderMembers(); };   // 换筛选或搜索时清空勾选，免得停用看不见的人
+document.getElementById("mem-rows").onclick = e => {
+  if (e.target.closest("td.pick, th")) return;
+  const tr = e.target.closest("tr[data-id]");
+  if (tr) { curId = Number(tr.dataset.id); renderMembers(); }
+};
+document.getElementById("mem-rows").onchange = e => {
+  if (e.target.type !== "checkbox") return;
+  const ids = shown.filter(m => m.id !== r.id).map(m => m.id), id = Number(e.target.closest("tr").dataset.id);
+  picked = e.target.hasAttribute("data-all") ? (e.target.checked ? ids : []) : e.target.checked ? [...picked, id] : picked.filter(x => x !== id);
+  renderMembers();
+};
+document.getElementById("mem-batch").onclick = e => {
+  if (e.target.closest("[data-unpick]")) { picked = []; renderMembers(); }
+  if (e.target.closest("[data-batch]")) setActive(shown.filter(m => picked.includes(m.id)), memStatus !== "active");
+};
+document.getElementById("mem-add").hidden = !(council || r.people);   // 会长团和部门管理者可见
+document.getElementById("mem-add").onclick = openAdd;
+renderMembers();
 
 // 想法共建：与 app 一致，读写和提出人共用的演示数据
 let ideaFilter = "", ideaCur = null;

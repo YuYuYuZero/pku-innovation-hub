@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>手机与小程序预览 · 创新学社</title>
-<link rel="stylesheet" href="assets/app.css?v=20261202-testuser"><script src="assets/icons.js?v=20261202-testuser"></script><script src="assets/app.js?v=20261202-testuser"></script>
+<link rel="stylesheet" href="assets/app.css?v=20261203-members"><script src="assets/icons.js?v=20261203-members"></script><script src="assets/app.js?v=20261203-members"></script>
 <style>
 body { background: radial-gradient(60% 60% at 10% 0, #F4E4E5 0, transparent 60%), radial-gradient(50% 60% at 100% 100%, #F1E9DC 0, transparent 60%), #F6F5F2; }
 /* 预览：两台手机加载同一页面，一台按手机浏览器，一台按微信小程序 */
@@ -38,7 +38,7 @@ body { background: radial-gradient(60% 60% at 10% 0, #F4E4E5 0, transparent 60%)
 <div class="pv">
   <h1 class="h-page">手机与小程序</h1>
   <p class="muted" style="margin-top:4px;max-width:900px">同一套页面在三种环境里自动切换：电脑浏览器显示侧边栏；手机浏览器显示顶栏和底部标签栏；微信小程序只是一个加载这些页面的壳，标题栏和右上角胶囊由微信绘制。下面两台手机加载的是同一个页面文件，可以直接点按操作。</p>
-  <div class="pv-phone-links"><a class="btn btn-p" data-pv-open="web" href="index.html?v=20261202-testuser">打开手机版</a><a class="btn" data-pv-open="mp" href="index.html?env=mp&v=20261202-testuser">打开小程序效果</a></div>
+  <div class="pv-phone-links"><a class="btn btn-p" data-pv-open="web" href="index.html?v=20261203-members">打开手机版</a><a class="btn" data-pv-open="mp" href="index.html?env=mp&v=20261203-members">打开小程序效果</a></div>
   <div class="pv-ctl card pad">
     <div class="row wrap-x"><span class="label">页面</span><div class="chips" id="pv-pages"></div></div>
     <div class="row wrap-x"><span class="label">演示身份</span><div class="chips" id="pv-roles"></div></div>
@@ -61,7 +61,7 @@ body { background: radial-gradient(60% 60% at 10% 0, #F4E4E5 0, transparent 60%)
 
 <script>
 const PV_PAGES = [["首页", "index.html"], ["活动", "events.html"], ["资源库", "resources.html"], ["资源详情", "resource_detail.html"], ["录入资源", "resource_new.html"], ["知识库", "kb.html"], ["文档详情", "kb_doc.html"], ["工作台", "workbench.html"], ["AI 工具箱", "assistant.html"], ["录入活动", "event_new.html"], ["审核与管理", "admin.html"], ["个人中心", "me.html"], ["登录", "login.html"]];
-const PV_ROLES = [["president", "A 会长团"], ["minister", "B 部长"], ["backbone", "C 骨干"], ["maintainer", "D 维护人"], ["member", "E 会员"], ["outsider", "F 未入名单"]];
+const PV_ROLES = [["president", "A 会长团"], ["minister", "B 部长"], ["backbone", "C 骨干"], ["maintainer", "D 外联部部长"], ["member", "E 会员"], ["outsider", "F 未入名单"]];
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelector("[data-mp-diff]").innerHTML = MP_DIFFS.map(([t, d]) => `<li><b>${t}</b>：${d}</li>`).join("");
   const q = new URLSearchParams(location.search);

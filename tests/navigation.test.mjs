@@ -53,8 +53,8 @@ test('会员与未入名单隐藏无权限入口，骨干保留锁定管理入�
   assert.equal(check("demoAllowed('kb', DEMO_ROLES.member)"), true)
   assert.equal(check("demoAllowed('kb', DEMO_ROLES.outsider)"), false)
   assert.equal(check("demoVisible('admin', DEMO_ROLES.maintainer)"), true)
-  assert.equal(check("demoAllowed('admin', DEMO_ROLES.maintainer)"), false)
-  assert.equal(check("demoAllowed('admin', DEMO_ROLES.backbone)"), true)
+  assert.equal(check("demoAllowed('admin', DEMO_ROLES.maintainer)"), true)    // 外联部部长：内容管理、成员与权限
+  assert.equal(check("demoAllowed('admin', DEMO_ROLES.backbone)"), false)     // 普通骨干没有管理入口
 })
 
 test('登录页使用 A–F 演示身份，邮箱入口保持隐藏', () => {

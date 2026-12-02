@@ -64,7 +64,7 @@
 
 ## 本地验证
 
-本原型无需环境变量或 OSS。用 `python3 -m http.server 8080 --bind 127.0.0.1` 预览。知识库页面加 `?storage=unavailable` 可检查文件存储不可用时的提示和上传禁用状态。运行 `npm ci && npm test` 检查导航、角色范围和页面链接，并用本机 Chrome 演示上报 → 确认 → 完整校准 → 权益 → 复用，以及手机与小程序外观（`tests/mobile.e2e.mjs`）；缺少 Chrome 时明确跳过浏览器部分。截图保存在被忽略的 `data/screens/`。
+本原型无需环境变量或 OSS。用 `python3 -m http.server 8080 --bind 127.0.0.1` 预览。知识库页面加 `?storage=unavailable` 可检查文件存储不可用时的提示和上传禁用状态。运行 `npm ci && npm test` 检查导航、角色范围和页面链接，并用本机 Chrome 演示上报 → 确认 → 完整校准 → 权益 → 复用，成员与权限（部门管理者的范围、勾选停用、录入新成员），以及手机与小程序外观（`tests/mobile.e2e.mjs`）；缺少 Chrome 时明确跳过浏览器部分。截图保存在被忽略的 `data/screens/`。
 
 实际文件上传与权限测试在相邻 app 仓库：`npm run dev:local` 启动纯本地环境；`npm run dev:local -- --keep` 将数据库和文件保存在 `data/local/`；`npm run build && npm test` 跑隔离测试。本地环境和测试边界见 app 的 `docs/02-技术架构与依赖.md`、`docs/03-开发与测试.md`、`docs/04-测试用例.md`。
 

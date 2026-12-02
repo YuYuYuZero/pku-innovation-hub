@@ -50,7 +50,7 @@ try {
   await p.screenshot({path:resolve(root,'data/screens/反馈优化-想法共建.png'),fullPage:true})
   // 处理人（AI俱乐部部长）在审核与管理里看到会员的想法，回复并改状态；提出人在抽屉里看到结果
   await p.goto(`${base}/admin.html?role=minister#ideas`,{waitUntil:'networkidle0'})
-  assert.deepEqual(await p.$$eval('#tabs a:not([hidden])',es=>es.map(e=>e.textContent)),['成员与权限','想法共建'])
+  assert.deepEqual(await p.$$eval('#tabs a:not([hidden])',es=>es.map(e=>e.textContent)),['内容管理','成员与权限','想法共建'])   // 部门管理者都能下架活动（与正式平台一致）
   await p.evaluate(()=>[...document.querySelectorAll('#idea-rows tr[data-id]')].find(r=>r.textContent.includes('收藏入口建议')).click())
   assert.match(await p.$eval('#idea-detail',e=>e.innerText),/也需要在手机上找到/)
   await p.type('#idea-reply textarea','收到，下周排进个人中心改版。'); await p.click('#idea-reply button')
@@ -59,20 +59,54 @@ try {
   await p.screenshot({path:resolve(root,'data/screens/反馈优化-想法处理.png'),fullPage:true})
   await p.goto(`${base}/admin.html?role=minister&tab=members#members`,{waitUntil:'networkidle0'})
   assert.deepEqual(await p.$$eval('.grant',es=>es.filter(e=>e.style.cursor!=='not-allowed').map(e=>e.querySelector('b').textContent)),['部门管理权限'])
-  // 一人多部门：测试用户 B 是 AI俱乐部部长、综合管理部骨干；部长只能在会员和骨干之间调整 AI俱乐部成员
-  const pickRow = n => p.evaluate(n=>[...document.querySelectorAll('[data-panel=members] .tbl.mem tr')].find(r=>r.children[0].textContent===n).click(),n)
-  assert.match(await p.$eval('[data-panel=members] .tbl.mem',e=>e.innerText),/AI俱乐部（部长）、综合管理部（骨干）/)
+  // 额外授权只剩两种（“维护人”“内容管理”2026-11-21 已取消），表格里也不再出现
+  assert.deepEqual(await p.$$eval('.grant b',es=>es.map(e=>e.textContent)),['会长团权限','部门管理权限'])
+  assert.doesNotMatch(await p.$eval('[data-panel=members]',e=>e.innerText),/维护人|内容管理/)
+  // 一人多部门：测试用户 B 是 AI俱乐部部长、综合管理部骨干；部门管理者只改本部门：设为会员 / 骨干 / 部长、加入本部门、移出本部门的会员和骨干
+  const pickRow = n => p.evaluate(n=>[...document.querySelectorAll('#mem-rows tr[data-id]')].find(r=>r.querySelector('td.b').textContent===n).click(),n)
+  assert.match(await p.$eval('#mem-rows',e=>e.innerText),/AI俱乐部（部长）、综合管理部（骨干）/)
   assert.equal(await p.$eval('[aria-label="综合管理部身份"]',e=>e.disabled),true)   // 同学 G 在综合管理部，不归测试用户 B 管
+  assert.equal(await p.$eval('#role-note',e=>e.textContent),'部门管理者只能修改本部门的身份，不能修改会长团成员')
+  assert.deepEqual(await p.$$eval('[aria-label="加入部门"] option',es=>es.map(e=>e.value)),['AI俱乐部'])
+  assert.equal(await p.$('[aria-label="全选"]'),null); assert.equal(await p.$('[data-rename]'),null)   // 勾选停用、修改姓名只有会长团
+  await p.click('.grant[data-g=dept_admin]'); assert.deepEqual(await p.$$eval('[data-gd]',es=>es.map(e=>e.textContent)),['AI俱乐部'])   // 只能授予所管部门
   await pickRow('测试用户 C')
-  assert.deepEqual(await p.$$eval('[aria-label="AI俱乐部身份"] option',es=>es.map(e=>e.value)),['会员','骨干'])
+  assert.deepEqual(await p.$$eval('[aria-label="AI俱乐部身份"] option',es=>es.map(e=>e.value)),['会员','骨干','部长'])
+  assert.ok(await p.$('[aria-label="移出AI俱乐部"]'))
   await p.select('[aria-label="AI俱乐部身份"]','会员'); await p.type('#role-why','本部门调整'); await p.click('[data-role-save="AI俱乐部"]')
-  assert.match(await p.$eval('[data-panel=members] .tbl.mem tr.on',e=>e.innerText),/测试用户 C\s+AI俱乐部\s+会员/)
+  assert.match(await p.$eval('#mem-rows tr.on',e=>e.innerText),/测试用户 C\s+AI俱乐部\s+会员/)
   assert.match(await p.$eval('[data-panel=log]',e=>e.textContent),/把测试用户 C在AI俱乐部的身份从骨干改为会员：本部门调整/)
   await pickRow('测试用户 D'); assert.equal(await p.$eval('[aria-label="外联部身份"]',e=>e.disabled),true)
+  await pickRow('测试用户 A'); assert.equal(await p.$('[aria-label="加入部门"]'),null)   // 不能改会长团成员
+  // 部长录入新成员：只能选自己管的部门；往期成员需会长团恢复
+  await p.click('#mem-add'); assert.deepEqual(await p.$$eval('[aria-label="新成员部门1"] option',es=>es.map(e=>e.value)),['AI俱乐部'])
+  await p.click('[data-mode=batch]'); assert.match(await p.$eval('[data-imp]',e=>e.innerText),/往期成员，需会长团恢复/)
+  assert.equal(await p.$eval('[data-import]',e=>e.textContent),'录入 1 人'); await p.click('#gmask .hd [data-close]')
   // 会长团：可加入新部门、设置会长团
   await p.goto(`${base}/admin.html?role=president&tab=members#members`,{waitUntil:'networkidle0'})
   await pickRow('测试用户 E'); await p.select('[aria-label="加入部门"]','外联部'); await p.type('#role-why','补录'); await p.click('[data-role-join]')
-  assert.match(await p.$eval('[data-panel=members] .tbl.mem tr.on',e=>e.innerText),/测试用户 E\s+外联部\s+骨干/)
+  assert.match(await p.$eval('#mem-rows tr.on',e=>e.innerText),/测试用户 E\s+外联部\s+骨干/)
+  // 停用：勾选（全选不含自己）→ 确认（说明影响，红色“停用”）→ 移到已停用，记入操作日志
+  await p.click('[aria-label="全选"]'); assert.match(await p.$eval('#mem-batch',e=>e.innerText),/已选 5 人/)
+  assert.equal(await p.$eval('[aria-label="选择测试用户 A"]',e=>e.disabled && !e.checked),true)
+  await p.click('[data-unpick]'); await p.click('[aria-label="选择测试用户 D"]'); await p.click('[data-batch]')
+  assert.match(await p.$eval('#gmask .dlg',e=>e.innerText),/停用 测试用户 D[\s\S]*录过的资源、资料和工作记录都保留/)
+  assert.equal(await p.$eval('[data-ask-ok]',e=>`${e.textContent}|${e.classList.contains('btn-danger')}`),'停用|true')
+  await p.type('#gmask textarea','换届离任'); await p.click('[data-ask-ok]')
+  assert.doesNotMatch(await p.$eval('#mem-rows',e=>e.innerText),/测试用户 D/)
+  assert.match(await p.$eval('[data-panel=log]',e=>e.textContent),/停用测试用户 D：换届离任/)
+  await p.click('[data-s=inactive]'); assert.match(await p.$eval('#mem-status',e=>e.innerText),/已停用 2/)
+  await pickRow('测试用户 D'); assert.match(await p.$eval('#mem-panel',e=>e.innerText),/停用前：骨干 · 外联部/); assert.equal(await p.$('[aria-label="外联部身份"]'),null)
+  await p.screenshot({path:resolve(root,'data/screens/成员与权限-已停用.png'),fullPage:true})
+  // 录入新成员：批量导入预览标出新成员、已在名单、往期成员和有问题的行；单个录入后出现在在册列表并记入操作日志
+  await p.click('#mem-add'); await p.click('[data-mode=batch]')
+  const preview = await p.$eval('[data-imp]',e=>e.innerText)
+  for (const s of ['新成员','已在名单，跳过','往期成员，将恢复','没有「不存在部」这个部门']) assert.ok(preview.includes(s),s)
+  await p.screenshot({path:resolve(root,'data/screens/成员与权限-批量导入.png')})
+  await p.click('[data-mode=one]'); await p.type('[aria-label="新成员姓名"]','测试用户 F'); await p.type('[aria-label="新成员手机号"]','13800000006')
+  await p.select('[aria-label="新成员部门1"]','AI俱乐部'); await p.click('[data-add-save]')
+  assert.match(await p.$eval('#mem-rows tr.on',e=>e.innerText),/测试用户 F\s+AI俱乐部\s+骨干/)
+  assert.match(await p.$eval('[data-panel=log]',e=>e.textContent),/录入新成员测试用户 F：AI俱乐部（骨干）/)
   await p.goto(`${base}/workbench.html?role=minister&new=report`,{waitUntil:'networkidle0'})
   assert.deepEqual(await p.$$eval('[aria-label="归属部门"] option',es=>es.map(e=>e.textContent)),['AI俱乐部','综合管理部'])
   await p.goto(`${base}/index.html?role=member`,{waitUntil:'networkidle0'}); await p.click('.ideas-btn')
@@ -177,5 +211,5 @@ try {
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth <= 390),true)
   await p.screenshot({path:resolve(root,'data/screens/手机部长-学期积分管理.png'),fullPage:true})
   assert.deepEqual(errors,[])
-  console.log('✓ DEMO 浏览器通过：上报、确认、完整校准、权益、复用、角色范围与手机布局')
+  console.log('✓ DEMO 浏览器通过：上报、确认、完整校准、权益、复用、角色范围、成员停用与录入、手机布局')
 } finally { await browser.close(); await new Promise(r=>server.close(r)) }

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>批量导入 · 创新学社</title>
-<link rel="stylesheet" href="assets/app.css?v=20261202-testuser"><script src="assets/icons.js?v=20261202-testuser"></script><script src="assets/app.js?v=20261202-testuser"></script>
+<link rel="stylesheet" href="assets/app.css?v=20261203-members"><script src="assets/icons.js?v=20261203-members"></script><script src="assets/app.js?v=20261203-members"></script>
 <style>
 .stepper { display: flex; align-items: center; gap: 14px; padding: 16px 20px; }
 .step { display: flex; align-items: center; gap: 10px; }
@@ -27,9 +27,9 @@ tr.dup td { background: #FFFBF1; }
 <body data-page="resources">
 <div class="app"><aside id="sb"></aside><div class="main"><header id="tb"></header>
 <div class="page"><div class="wrap" style="max-width:1180px">
-<div class="row small muted" style="margin:4px 0 6px"><a href="resources.html?v=20261202-testuser">资源库</a><i class="ic" data-i="LuChevronRight"></i><span>批量导入</span></div>
+<div class="row small muted" style="margin:4px 0 6px"><a href="resources.html?v=20261203-members">资源库</a><i class="ic" data-i="LuChevronRight"></i><span>批量导入</span></div>
 <div class="row between" style="margin-bottom:14px"><div><h1 class="h-page">批量导入资源表</h1><span class="tag t-amber" style="margin-left:8px">暂不开放 · 不在导航中</span><p class="muted" style="margin-top:2px">已有名单按模板一次导入。只导入有效行，疑似重复的条目不会覆盖原记录。</p></div>
-<div class="seg"><a href="resource_new.html?v=20261202-testuser">单条录入</a><a class="on">批量导入</a></div></div>
+<div class="seg"><a href="resource_new.html?v=20261203-members">单条录入</a><a class="on">批量导入</a></div></div>
 <div class="card stepper rel"><span class="mk" style="left:-8px;top:-8px">1</span>
   <div class="step done"><span class="n"><i class="ic" data-i="LuCheck"></i></span><div><div class="t">上传文件</div><div class="s">XLSX / CSV UTF-8</div></div></div><div class="line done"></div>
   <div class="step cur"><span class="n">2</span><div><div class="t">校验预览</div><div class="s">检查必填项与重复</div></div></div><div class="line"></div>
@@ -77,7 +77,7 @@ tr.dup td { background: #FFFBF1; }
     </div>
     <div class="opts" style="margin-top:14px">
       <div class="on"><div><b>跳过这一行</b><span>保留已有记录不变</span></div></div>
-      <div><div><b>作为对已有记录的修改提交</b><span>导入后由维护人审核差异</span></div></div>
+      <div><div><b>作为对已有记录的修改提交</b><span>导入后由资源审核人审核差异</span></div></div>
       <div><div><b>作为新资源导入</b><span>确认不是同一个人</span></div></div>
     </div>
   </div>
@@ -86,9 +86,9 @@ tr.dup td { background: #FFFBF1; }
 <template id="dlg-done"><div class="dlg">
   <div class="hd"><b style="font-size:16px">确认导入</b><span class="grow"></span><span class="icon-btn x" data-close>×</span></div>
   <div class="bd">
-    <dl class="kv" style="margin:0 0 12px"><dt>导入</dt><dd><b>3 行</b>（第 2、4、7 行）</dd><dt>跳过</dt><dd>2 行需补全（第 3、6 行）· 1 行重复（第 5 行）</dd><dt>导入后</dt><dd>进入待审核，外联部维护人审核后对成员开放</dd></dl>
+    <dl class="kv" style="margin:0 0 12px"><dt>导入</dt><dd><b>3 行</b>（第 2、4、7 行）</dd><dt>跳过</dt><dd>2 行需补全（第 3、6 行）· 1 行重复（第 5 行）</dd><dt>导入后</dt><dd>进入待审核，资源审核人审核后对成员开放</dd></dl>
     <div class="notice n-gray"><i class="ic" data-i="LuHistory"></i><div>本次导入记为一个批次，导入错了可以在 24 小时内整批撤销。</div></div>
   </div>
-  <div class="fd"><span class="grow"></span><span class="btn" data-close>取消</span><span class="btn btn-p" data-done="已导入 3 行，等待维护人审核">导入</span></div>
+  <div class="fd"><span class="grow"></span><span class="btn" data-close>取消</span><span class="btn btn-p" data-done="已导入 3 行，等待资源审核人审核">导入</span></div>
 </div></template>
 </body></html>
