@@ -9,9 +9,9 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const source = readFileSync(join(root, 'assets/app.js'), 'utf8')
 const nav = runInNewContext(source + '\nNAV', { document: { addEventListener() {} } })
 
-test('学社资产在分组统一标记内部权限，资源和知识入口不重复加锁，资源审核计数归到资源库', () => {
-  const assets = nav.find(g => g.g === '学社资产')
-  assert.equal(assets.internal, true)
+test('学社资产分组标注“内部”，资源和知识入口不加锁，资源审核计数归到资源库', () => {
+  const assets = nav.find(g => g.g === '学社资产 · 内部')
+  assert.ok(nav.every(g => !('internal' in g)))
   assert.deepEqual(Array.from(assets.items, i => i[0]), ['resources', 'workbench', 'kb'])
   assert.ok(assets.items.every(i => !i[4]))
   assert.equal(assets.items.find(i => i[0] === 'resources')[5], 3)

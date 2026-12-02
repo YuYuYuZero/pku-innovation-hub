@@ -147,7 +147,7 @@ try {
   for (const role of ['member','outsider']) {
     await go(role)
     assert.equal(await p.$('#task-app'),null)
-    assert.equal(await p.$('.asset-lock, .nav-i.off'),null)
+    assert.equal(await p.$('.nav-i.off'),null)
     assert.doesNotMatch(await p.$eval('#sb',e=>e.innerText),/工作台/)
   }
   await go('president','&tab=manage'); await p.click('#task-app [data-action=assign]')
