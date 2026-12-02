@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>审核与管理 · 创新学社</title>
-<link rel="stylesheet" href="assets/app.css?v=20261202-nav"><script src="assets/icons.js?v=20261202-nav"></script><script src="assets/app.js?v=20261202-nav"></script>
+<link rel="stylesheet" href="assets/app.css?v=20261202-testuser"><script src="assets/icons.js?v=20261202-testuser"></script><script src="assets/app.js?v=20261202-testuser"></script>
 <style>
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .stats .card { padding: 16px 18px; display: flex; gap: 14px; align-items: center; }
@@ -24,11 +24,11 @@
 <body data-page="admin">
 <div class="app"><aside id="sb"></aside><div class="main"><header id="tb"></header>
 <div class="page"><div class="wrap" style="max-width:1180px">
-<div class="row between" style="margin:6px 0 16px"><div><div class="row"><h1 class="h-page">审核与管理</h1><span class="tag t-line"><i class="ic" data-i="LuLock"></i><span id="admin-roles">会长团权限</span></span></div><p class="muted" style="margin-top:2px" data-need="president">活动页内容管理、成员与权限、想法共建、操作日志。拥有会长团权限（含额外授予）的同学可见；资源信息核对在<a class="lnk" href="resource_review.html?v=20261202-nav">资源审核</a></p><p class="muted" style="margin-top:2px" data-hide-need="president" id="admin-desc"></p></div>
+<div class="row between" style="margin:6px 0 16px"><div><div class="row"><h1 class="h-page">审核与管理</h1><span class="tag t-line"><i class="ic" data-i="LuLock"></i><span id="admin-roles">会长团权限</span></span></div><p class="muted" style="margin-top:2px" data-need="president">活动页内容管理、成员与权限、想法共建、操作日志。拥有会长团权限（含额外授予）的同学可见；资源信息核对在<a class="lnk" href="resource_review.html?v=20261202-testuser">资源审核</a></p><p class="muted" style="margin-top:2px" data-hide-need="president" id="admin-desc"></p></div>
 <!-- 与 app 一致：会长团看到四个页签；内容管理授权看“内容管理”；部长看“成员与权限”；AI俱乐部部长另看“想法共建” -->
 <div class="tabs rel" id="tabs" style="border:0"><span class="mk" style="left:-14px;top:-8px">1</span><a class="on" data-t="content" data-need="content">内容管理</a><a data-t="members" data-need="people">成员与权限</a><a data-t="ideas" data-need="ideas">想法共建</a><a data-t="log" data-need="president">操作日志</a></div></div>
 
-<p class="xs muted" data-hide-need="president" style="margin-bottom:14px">演示提示：切换为会长团身份（同学 A）可查看全部四个页签；同学 C 有内容管理授权；同学 B 是 AI俱乐部部长、综合管理部骨干，可在会员和骨干之间调整 AI俱乐部成员的身份、授予自己拥有的权限；持部门管理权限的人与部长等同。</p>
+<p class="xs muted" data-hide-need="president" style="margin-bottom:14px">演示提示：切换为会长团身份（测试用户 A）可查看全部四个页签；测试用户 C 有内容管理授权；测试用户 B 是 AI俱乐部部长、综合管理部骨干，可在会员和骨干之间调整 AI俱乐部成员的身份、授予自己拥有的权限；持部门管理权限的人与部长等同。</p>
 
 <div data-panel="content">
 <div class="card rel"><span class="mk" style="left:-8px;top:-8px">3</span>
@@ -49,11 +49,11 @@
     <table class="tbl mem">
       <tr><th>姓名</th><th>部门</th><th>身份</th><th>额外授权</th></tr>
       <!-- data-depts：所属部门和各部门身份（一人可属多个部门）；部门和整体身份两列由脚本生成 -->
-      <tr data-depts="[[&quot;AI俱乐部&quot;, &quot;部长&quot;], [&quot;综合管理部&quot;, &quot;骨干&quot;]]"><td class="b">同学 B</td><td></td><td></td><td><span class="tag">维护人</span></td></tr>
+      <tr data-depts="[[&quot;AI俱乐部&quot;, &quot;部长&quot;], [&quot;综合管理部&quot;, &quot;骨干&quot;]]"><td class="b">测试用户 B</td><td></td><td></td><td><span class="tag">维护人</span></td></tr>
       <tr class="on" data-depts="[[&quot;综合管理部&quot;, &quot;骨干&quot;]]"><td class="b">同学 G</td><td></td><td></td><td><span class="tag t-red">会长团权限</span> <span class="xs muted">至 2027-01-31</span></td></tr>
-      <tr data-depts="[[&quot;外联部&quot;, &quot;骨干&quot;]]"><td class="b">同学 D</td><td></td><td></td><td><span class="tag">维护人</span></td></tr>
-      <tr data-depts="[[&quot;AI俱乐部&quot;, &quot;骨干&quot;]]"><td class="b">同学 C</td><td></td><td></td><td><span class="muted">—</span></td></tr>
-      <tr data-depts="[]"><td class="b">同学 E</td><td></td><td></td><td><span class="muted">—</span></td></tr>
+      <tr data-depts="[[&quot;外联部&quot;, &quot;骨干&quot;]]"><td class="b">测试用户 D</td><td></td><td></td><td><span class="tag">维护人</span></td></tr>
+      <tr data-depts="[[&quot;AI俱乐部&quot;, &quot;骨干&quot;]]"><td class="b">测试用户 C</td><td></td><td></td><td><span class="muted">—</span></td></tr>
+      <tr data-depts="[]"><td class="b">测试用户 E</td><td></td><td></td><td><span class="muted">—</span></td></tr>
     </table>
   </div>
   <div class="card pad rel"><span class="mk" style="left:-8px;top:-8px">5</span>
@@ -92,10 +92,10 @@
 <div class="card">
   <table class="tbl">
     <tr><th style="width:150px">时间</th><th style="width:140px">操作人</th><th>操作</th></tr>
-    <tr><td class="small">11-11 10:20</td><td>部长 · 同学 B</td><td class="small">把同学 E 的身份从会员改为骨干：招新补录</td></tr>
-    <tr><td class="small">10-29 09:12</td><td>会长团 · 同学 A</td><td class="small">授予同学 G 会长团权限，至 2027-01-31</td></tr>
-    <tr><td class="small">10-28 21:40</td><td>骨干 · 同学 D</td><td class="small">通过资源「示例机构 F」</td></tr>
-    <tr><td class="small">10-28 18:05</td><td>会长团 · 同学 A</td><td class="small">下架活动「某培训班招生」</td></tr>
+    <tr><td class="small">11-11 10:20</td><td>部长 · 测试用户 B</td><td class="small">把测试用户 E 的身份从会员改为骨干：招新补录</td></tr>
+    <tr><td class="small">10-29 09:12</td><td>会长团 · 测试用户 A</td><td class="small">授予同学 G 会长团权限，至 2027-01-31</td></tr>
+    <tr><td class="small">10-28 21:40</td><td>骨干 · 测试用户 D</td><td class="small">通过资源「示例机构 F」</td></tr>
+    <tr><td class="small">10-28 18:05</td><td>会长团 · 测试用户 A</td><td class="small">下架活动「某培训班招生」</td></tr>
   </table>
 </div>
 </div>
@@ -112,7 +112,7 @@ const allowed = ["content", "members", "ideas", "log"].filter(t => r.president |
 const want = ["members", "ideas", "content", "log"].find(t => h.includes(t));
 show(allowed.includes(want) ? want : allowed[0]);
 // 成员与权限（与 app 一致）：会长团可授予全部权限、修改任何人的身份；
-// 部长只能授予自己拥有的权限（同学 B：AI俱乐部的部门管理），只能在会员和骨干之间调整本部门成员的身份；都不能改自己
+// 部长只能授予自己拥有的权限（测试用户 B：AI俱乐部的部门管理），只能在会员和骨干之间调整本部门成员的身份；都不能改自己
 const DEPTS = { 1: "AI俱乐部", 2: "外联部", 3: "综合管理部" };
 const grantable = g => r.president || (r.people && (g === "dept_admin" || (g === "maintainer" && r.maintainer) || (g === "content_admin" && r.content)));
 document.getElementById("grant-lock").textContent = r.president ? "会长团可修改全部" : "部门管理者可授予自己拥有的权限";
@@ -130,7 +130,7 @@ function paintRow(tr) {
   tr.children[1].textContent = !ds.length ? "—" : ds.length === 1 ? ds[0][0] : ds.map(([d, x]) => `${d}（${x}）`).join("、");
   tr.children[2].textContent = overall(tr);
 }
-const myDepts = r.president ? [] : [DEPTS[r.dept]];   // 演示中同学 B 管理 AI俱乐部（部长身份；持部门管理权限的人同样适用）
+const myDepts = r.president ? [] : [DEPTS[r.dept]];   // 演示中测试用户 B 管理 AI俱乐部（部长身份；持部门管理权限的人同样适用）
 function pickMember(tr) {
   memberRow = tr;
   document.querySelectorAll("[data-panel=members] .tbl.mem tr").forEach(x => x.classList.toggle("on", x === tr));

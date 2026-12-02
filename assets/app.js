@@ -1,5 +1,5 @@
 // 原型公共框架：侧边栏、顶栏、图标、标注开关
-const DEMO_RELEASE = '20261202-nav';
+const DEMO_RELEASE = '20261202-testuser';
 const LOGO = `<img class="mark" src="assets/pku-logo.svg?v=20261031c" alt="北京大学校徽">`;
 
 // ---------- 运行环境：同一套页面，三种外观（与 app 的判断一致） ----------
@@ -73,12 +73,12 @@ const NAV = [
 
 // 演示身份仅用于展示；真实授权由 app 的后端负责。
 const DEMO_ROLES = {
-  president: { id: 1, dept: 3, president: true, leader: true, content: true, ideas: true, people: true, name: "同学 A", title: "会长团", backbone: true, admin: true },
-  minister: { id: 2, dept: 1, depts: [1, 3], leader: true, ideas: true, people: true, name: "同学 B", title: "AI俱乐部、综合管理部 · 部长", backbone: true, admin: true },
-  backbone: { id: 3, dept: 1, name: "同学 C", title: "AI俱乐部 · 骨干（内容管理）", backbone: true, content: true, admin: true },
-  maintainer: { id: 4, dept: 2, name: "同学 D", title: "外联部 · 维护人", backbone: true, maintainer: true },
-  member: { id: 5, name: "同学 E", title: "会员" },
-  outsider: { id: 6, name: "同学 F", title: "未入名单" },
+  president: { id: 1, dept: 3, president: true, leader: true, content: true, ideas: true, people: true, name: "测试用户 A", title: "会长团", backbone: true, admin: true },
+  minister: { id: 2, dept: 1, depts: [1, 3], leader: true, ideas: true, people: true, name: "测试用户 B", title: "AI俱乐部、综合管理部 · 部长", backbone: true, admin: true },
+  backbone: { id: 3, dept: 1, name: "测试用户 C", title: "AI俱乐部 · 骨干（内容管理）", backbone: true, content: true, admin: true },
+  maintainer: { id: 4, dept: 2, name: "测试用户 D", title: "外联部 · 维护人", backbone: true, maintainer: true },
+  member: { id: 5, name: "测试用户 E", title: "会员" },
+  outsider: { id: 6, name: "测试用户 F", title: "未入名单" },
 };
 const PAGE_NEEDS = { resources: "backbone", kb: "member", workbench: "backbone", event_new: "backbone", assistant: "member", events: "member", admin: "admin" };
 function demoRole() { return DEMO_ROLES[new URLSearchParams(location.search).get("role")] || DEMO_ROLES.minister; }
@@ -127,8 +127,8 @@ const NOTES = [
   ["3 条资源待审核", "外联部提交 · 含 1 条疑似重复", "resource_review.html", "LuInbox", "maintainer"],
   ["你录入的资源已通过审核", "示例机构 F · 2 天前", "resource_detail.html", "LuCircleCheck"],
   ["你的想法「表格批量处理」：已排期", "想法共建 · 3 天前", "index.html#my-ideas", "LuLightbulb"],
-  ["新想法：报名表自动分组", "想法共建 · 同学 E 提出", "admin.html#ideas", "LuLightbulb"],
-  ["同学 D 把文档「AI 产品分享会 · 活动纪要」共享给你", "知识库 · 1 小时前", "kb_doc.html", "LuLibrary"],
+  ["新想法：报名表自动分组", "想法共建 · 测试用户 E 提出", "admin.html#ideas", "LuLightbulb"],
+  ["测试用户 D 把文档「AI 产品分享会 · 活动纪要」共享给你", "知识库 · 1 小时前", "kb_doc.html", "LuLibrary"],
 ];
 
 function renderShell() {
@@ -232,12 +232,12 @@ function readDemoData(key, fallback) { try { return JSON.parse(localStorage.getI
 function saveDemoData(key, value) { try { localStorage.setItem(`hub-${key}-${demoRole().id}`, JSON.stringify(value)); return true; } catch { toast('保存失败，请检查浏览器存储设置后重试'); return false; } }
 // 想法在提出人和处理人之间共用一份演示数据（与 app 一致：处理人回复、改状态，提出人在抽屉里看到）
 const IDEA_SEED = [
-  { id: 'i1', title: '办活动助手', by: 2, name: '同学 B', status: '评估中', at: '3 天前', upd: '今天 09:12', scene: '骨干准备办一场活动时，先看往届怎么办的', input: '一句话描述活动想法', output: '往届复盘、可请嘉宾和对接人、模板、活动策划草稿',
-    replies: [{ by: 1, name: '同学 A', body: '方向很好。想先确认：往届复盘现在都在飞书里，你希望它直接读飞书文档，还是先由各部门整理一份复盘清单？' }, { by: 2, name: '同学 B', body: '先用清单就行，读飞书的以后再说。' }] },
-  { id: 'i2', title: '报名表自动分组', by: 5, name: '同学 E', status: '待处理', at: '今天', upd: '今天 08:40', scene: '活动报名后，希望按年级和兴趣自动分组。', input: '问卷导出的 Excel', output: '按年级分组的名单，每组 5 人', replies: [] },
-  { id: 'i3', title: '会议纪要整理', by: 3, name: '同学 C', status: '待处理', at: '昨天', upd: '昨天', scene: '部门例会后，希望把录音整理成纪要和待办。', replies: [] },
-  { id: 'i4', title: '表格批量处理', by: 2, name: '同学 B', status: '已排期', at: '上周', upd: '3 天前', scene: '招新报名表需要批量清洗、去重。', replies: [{ by: 1, name: '同学 A', body: '已排进 12 月，先做去重和格式统一。' }] },
-  { id: 'i5', title: '换届交接包', by: 1, name: '同学 A', status: '已排期', at: '上周', upd: '上周', scene: '换届时，把本部门的资料、对接人和待办打包交给下一任。', replies: [] },
+  { id: 'i1', title: '办活动助手', by: 2, name: '测试用户 B', status: '评估中', at: '3 天前', upd: '今天 09:12', scene: '骨干准备办一场活动时，先看往届怎么办的', input: '一句话描述活动想法', output: '往届复盘、可请嘉宾和对接人、模板、活动策划草稿',
+    replies: [{ by: 1, name: '测试用户 A', body: '方向很好。想先确认：往届复盘现在都在飞书里，你希望它直接读飞书文档，还是先由各部门整理一份复盘清单？' }, { by: 2, name: '测试用户 B', body: '先用清单就行，读飞书的以后再说。' }] },
+  { id: 'i2', title: '报名表自动分组', by: 5, name: '测试用户 E', status: '待处理', at: '今天', upd: '今天 08:40', scene: '活动报名后，希望按年级和兴趣自动分组。', input: '问卷导出的 Excel', output: '按年级分组的名单，每组 5 人', replies: [] },
+  { id: 'i3', title: '会议纪要整理', by: 3, name: '测试用户 C', status: '待处理', at: '昨天', upd: '昨天', scene: '部门例会后，希望把录音整理成纪要和待办。', replies: [] },
+  { id: 'i4', title: '表格批量处理', by: 2, name: '测试用户 B', status: '已排期', at: '上周', upd: '3 天前', scene: '招新报名表需要批量清洗、去重。', replies: [{ by: 1, name: '测试用户 A', body: '已排进 12 月，先做去重和格式统一。' }] },
+  { id: 'i5', title: '换届交接包', by: 1, name: '测试用户 A', status: '已排期', at: '上周', upd: '上周', scene: '换届时，把本部门的资料、对接人和待办打包交给下一任。', replies: [] },
 ];
 const IDEA_STATUS = ['待处理', '评估中', '已排期', '开发中', '已上线', '暂不做'];
 function demoAllIdeas() { try { return JSON.parse(localStorage.getItem('hub-ideas-shared')) ?? IDEA_SEED; } catch { return IDEA_SEED; } }
@@ -250,7 +250,7 @@ const IDEAS = `<div class="drawer" role="dialog" aria-modal="true" aria-label="�
     <label>想法标题 <span class="muted">必填</span><input class="input" name="title" aria-label="想法标题" required placeholder="一句话概括，如：活动收藏更好找"></label>
     <label>想法内容 <span class="muted">必填</span><textarea class="input" name="scene" aria-label="想法内容" rows="5" required placeholder="在这里写具体想法：遇到了什么问题？希望怎么改？也可以举个例子。"></textarea></label>
     <details><summary>补充 AI 使用场景（选填）</summary><label>可提供的材料<input class="input" name="input" placeholder="如：问卷导出的 Excel"></label><label>期望的结果<input class="input" name="output" placeholder="如：每组 5 人的名单"></label></details>
-    <button class="btn btn-p" type="submit" disabled>提交想法</button><p class="xs muted">关闭面板后草稿仍保留，刷新页面会清空。演示数据保存在当前浏览器，切换到处理人身份（同学 A、同学 B）可在「审核与管理 · 想法共建」处理。</p>
+    <button class="btn btn-p" type="submit" disabled>提交想法</button><p class="xs muted">关闭面板后草稿仍保留，刷新页面会清空。演示数据保存在当前浏览器，切换到处理人身份（测试用户 A、测试用户 B）可在「审核与管理 · 想法共建」处理。</p>
   </form><h3>我提的想法</h3><div id="idea-list"></div></div></div>`;
 function renderIdeaList(openId) {
   const list = document.getElementById('idea-list'); if (!list) return;

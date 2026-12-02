@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>批量导入 · 创新学社</title>
-<link rel="stylesheet" href="assets/app.css?v=20261202-nav"><script src="assets/icons.js?v=20261202-nav"></script><script src="assets/app.js?v=20261202-nav"></script>
+<link rel="stylesheet" href="assets/app.css?v=20261202-testuser"><script src="assets/icons.js?v=20261202-testuser"></script><script src="assets/app.js?v=20261202-testuser"></script>
 <style>
 .stepper { display: flex; align-items: center; gap: 14px; padding: 16px 20px; }
 .step { display: flex; align-items: center; gap: 10px; }
@@ -27,9 +27,9 @@ tr.dup td { background: #FFFBF1; }
 <body data-page="resources">
 <div class="app"><aside id="sb"></aside><div class="main"><header id="tb"></header>
 <div class="page"><div class="wrap" style="max-width:1180px">
-<div class="row small muted" style="margin:4px 0 6px"><a href="resources.html?v=20261202-nav">资源库</a><i class="ic" data-i="LuChevronRight"></i><span>批量导入</span></div>
+<div class="row small muted" style="margin:4px 0 6px"><a href="resources.html?v=20261202-testuser">资源库</a><i class="ic" data-i="LuChevronRight"></i><span>批量导入</span></div>
 <div class="row between" style="margin-bottom:14px"><div><h1 class="h-page">批量导入资源表</h1><span class="tag t-amber" style="margin-left:8px">暂不开放 · 不在导航中</span><p class="muted" style="margin-top:2px">已有名单按模板一次导入。只导入有效行，疑似重复的条目不会覆盖原记录。</p></div>
-<div class="seg"><a href="resource_new.html?v=20261202-nav">单条录入</a><a class="on">批量导入</a></div></div>
+<div class="seg"><a href="resource_new.html?v=20261202-testuser">单条录入</a><a class="on">批量导入</a></div></div>
 <div class="card stepper rel"><span class="mk" style="left:-8px;top:-8px">1</span>
   <div class="step done"><span class="n"><i class="ic" data-i="LuCheck"></i></span><div><div class="t">上传文件</div><div class="s">XLSX / CSV UTF-8</div></div></div><div class="line done"></div>
   <div class="step cur"><span class="n">2</span><div><div class="t">校验预览</div><div class="s">检查必填项与重复</div></div></div><div class="line"></div>
@@ -45,11 +45,11 @@ tr.dup td { background: #FFFBF1; }
     </div>
     <table class="tbl">
       <tr><th style="width:56px">行号</th><th>名称</th><th>资源类型</th><th>学社对接人</th><th>领域</th><th style="width:190px">校验结果</th></tr>
-      <tr><td>2</td><td><div class="b">示例人物 A</div><div class="sub">某科技公司</div></td><td>外部个人</td><td>同学 D</td><td><span class="tag">AI</span> <span class="tag">产品</span></td><td class="ok"><i class="ic" data-i="LuCircleCheck"></i> 可导入</td></tr>
+      <tr><td>2</td><td><div class="b">示例人物 A</div><div class="sub">某科技公司</div></td><td>外部个人</td><td>测试用户 D</td><td><span class="tag">AI</span> <span class="tag">产品</span></td><td class="ok"><i class="ic" data-i="LuCircleCheck"></i> 可导入</td></tr>
       <tr class="bad"><td>3</td><td><div class="b">示例机构 B</div><div class="sub">某基金会</div></td><td>机构资源</td><td class="err">未填写</td><td><span class="tag">教育</span></td><td><span class="err"><i class="ic" data-i="LuCircleAlert"></i> 缺少对接人</span></td></tr>
-      <tr><td>4</td><td><div class="b">示例同学 C</div><div class="sub">AI俱乐部</div></td><td>学社骨干</td><td>本人</td><td><span class="tag">开发</span></td><td class="ok"><i class="ic" data-i="LuCircleCheck"></i> 可导入</td></tr>
-      <tr class="dup"><td>5</td><td><div class="b">示例人物 D</div><div class="sub">某 AI 公司</div></td><td>外部个人</td><td>同学 E</td><td><span class="tag">AI</span></td><td><span class="warn"><i class="ic" data-i="LuTriangleAlert"></i> 同名同机构</span><br><span class="fix" data-dlg="dup"><i class="ic" data-i="LuEye"></i>对比已有记录</span></td></tr>
-      <tr class="bad"><td>6</td><td><div class="b">（空）</div><div class="sub">某研究院</div></td><td>机构资源</td><td>同学 D</td><td>—</td><td><span class="err"><i class="ic" data-i="LuCircleAlert"></i> 缺少名称、可提供的帮助</span></td></tr>
+      <tr><td>4</td><td><div class="b">示例测试用户 C</div><div class="sub">AI俱乐部</div></td><td>学社骨干</td><td>本人</td><td><span class="tag">开发</span></td><td class="ok"><i class="ic" data-i="LuCircleCheck"></i> 可导入</td></tr>
+      <tr class="dup"><td>5</td><td><div class="b">示例人物 D</div><div class="sub">某 AI 公司</div></td><td>外部个人</td><td>测试用户 E</td><td><span class="tag">AI</span></td><td><span class="warn"><i class="ic" data-i="LuTriangleAlert"></i> 同名同机构</span><br><span class="fix" data-dlg="dup"><i class="ic" data-i="LuEye"></i>对比已有记录</span></td></tr>
+      <tr class="bad"><td>6</td><td><div class="b">（空）</div><div class="sub">某研究院</div></td><td>机构资源</td><td>测试用户 D</td><td>—</td><td><span class="err"><i class="ic" data-i="LuCircleAlert"></i> 缺少名称、可提供的帮助</span></td></tr>
       <tr><td>7</td><td><div class="b">示例机构 F</div><div class="sub">某孵化器</div></td><td>机构资源</td><td>同学 G</td><td><span class="tag">创业</span></td><td class="ok"><i class="ic" data-i="LuCircleCheck"></i> 可导入</td></tr>
     </table>
     <div class="row" style="padding:16px 18px;border-top:1px solid var(--line);background:#FCFBFA;border-radius:0 0 var(--r) var(--r)"><span class="small muted">错误行保留行号，可下载错误报告修改后重新上传</span><span class="grow"></span><span class="btn" data-done="已下载 错误报告_外联资源名单_2026秋.xlsx"><i class="ic" data-i="LuDownload"></i>下载错误报告</span><span class="btn btn-p" data-dlg="done">导入 3 行有效记录</span></div>
@@ -73,7 +73,7 @@ tr.dup td { background: #FFFBF1; }
       <div class="h">字段</div><div class="h">已有记录 R-0102</div><div class="h">表格第 5 行</div>
       <div>机构</div><div>某 AI 公司</div><div>某 AI 公司</div>
       <div>可提供的帮助</div><div>可做技术分享</div><div class="d">可做技术分享；可提供实习机会</div>
-      <div>对接人</div><div>同学 E</div><div>同学 E</div>
+      <div>对接人</div><div>测试用户 E</div><div>测试用户 E</div>
     </div>
     <div class="opts" style="margin-top:14px">
       <div class="on"><div><b>跳过这一行</b><span>保留已有记录不变</span></div></div>
